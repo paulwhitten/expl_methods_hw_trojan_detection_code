@@ -13,7 +13,7 @@ Key differences from tune_hyperparameters_fast.py:
 - Simpler, cleaner code for aggregate data pipeline
 
 Expected runtime: ~2 hours for all 31 properties on 20-core machine
-(50×50×5 = 12,500 fits per property, 31 properties = 387,500 total fits)
+(50x50x5 = 12,500 fits per property, 31 properties = 387,500 total fits)
 """
 
 import os
@@ -202,7 +202,7 @@ class AggregateHyperparameterTuner:
         logger = setup_logging(log_file)
         self.logger = logger
         self.progress_tracker = ProgressTracker(progress_file)
-        self.grid_size = 50  # Single fine-grained grid (default 50×50)
+        self.grid_size = 50  # Single fine-grained grid (default 50x50)
     
     def generate_properties(self, num_features=5):
         """Generate property combinations"""
@@ -219,7 +219,7 @@ class AggregateHyperparameterTuner:
                 prop_names = [feature_names[j] for j in combo]
                 properties.append({'indices': combo, 'names': prop_names})
         
-        self.logger.info(f"✅ Generated {len(properties)} property combinations")
+        self.logger.info(f"[OK] Generated {len(properties)} property combinations")
         self.logger.info("")
         return properties
     
@@ -244,7 +244,7 @@ class AggregateHyperparameterTuner:
         trojan_count = np.sum(y == 1)
         clean_count = np.sum(y == 0)
         
-        self.logger.info(f"✅ Loaded {len(X)} samples")
+        self.logger.info(f"[OK] Loaded {len(X)} samples")
         self.logger.info(f"   Class distribution: {clean_count} clean, {trojan_count} trojans ({trojan_count/len(y)*100:.2f}%)")
         self.logger.info(f"   Note: Data already deduplicated by aggregate_training_data.py")
         
@@ -269,10 +269,10 @@ class AggregateHyperparameterTuner:
         self.logger.info("="*70)
         self.logger.info(f"Using F1-score optimization with 5-fold stratified CV")
         self.logger.info(f"Class weighting: BALANCED (accounts for class imbalance)")
-        self.logger.info(f"Grid: C ∈ [2^-2, 2^4], gamma ∈ [2^-5, 2^3]")
-        self.logger.info(f"Grid size: {self.grid_size}×{self.grid_size} = {self.grid_size*self.grid_size} combinations")
-        self.logger.info(f"Total SVM fits per property: {self.grid_size*self.grid_size} × 5 folds = {self.grid_size*self.grid_size*5}")
-        self.logger.info(f"Total SVM fits (all properties): {len(properties)} × {self.grid_size*self.grid_size*5} = {len(properties)*self.grid_size*self.grid_size*5:,}")
+        self.logger.info(f"Grid: C in [2^-2, 2^4], gamma in [2^-5, 2^3]")
+        self.logger.info(f"Grid size: {self.grid_size}x{self.grid_size} = {self.grid_size*self.grid_size} combinations")
+        self.logger.info(f"Total SVM fits per property: {self.grid_size*self.grid_size} x 5 folds = {self.grid_size*self.grid_size*5}")
+        self.logger.info(f"Total SVM fits (all properties): {len(properties)} x {self.grid_size*self.grid_size*5} = {len(properties)*self.grid_size*self.grid_size*5:,}")
         self.logger.info("")
         
         tune_args = []
@@ -303,7 +303,7 @@ class AggregateHyperparameterTuner:
         total_elapsed = (end_time - start_time).total_seconds() / 60
         
         self.logger.info("")
-        self.logger.info(f"✅ All {len(properties)} properties tuned")
+        self.logger.info(f"[OK] All {len(properties)} properties tuned")
         self.logger.info(f"Total time: {total_elapsed:.1f} minutes ({total_elapsed/60:.2f} hours)")
         
         sorted_results = sorted(results, key=lambda x: x['best_score'], reverse=True)
@@ -347,7 +347,7 @@ class AggregateHyperparameterTuner:
         with open(output_file, 'w') as f:
             json.dump(results_data, f, indent=2)
         
-        self.logger.info(f"✅ Results saved to {output_file}")
+        self.logger.info(f"[OK] Results saved to {output_file}")
         self.logger.info("")
 
 
@@ -394,7 +394,7 @@ def tune_hyperparameters(input_csv, output_file, log_file=None, progress_file=No
     tuner.logger.info(f"  Log file:             {log_file}")
     tuner.logger.info(f"  Progress file:        {progress_file}")
     tuner.logger.info(f"  Progress directory:   {progress_dir}")
-    tuner.logger.info(f"  Grid size:            {grid_size}×{grid_size} = {grid_size*grid_size} combinations")
+    tuner.logger.info(f"  Grid size:            {grid_size}x{grid_size} = {grid_size*grid_size} combinations")
     tuner.logger.info(f"  Property range:       {property_start}-{property_end}")
     tuner.logger.info(f"  Parallel jobs:        {jobs or cpu_count()-1}")
     
@@ -416,7 +416,7 @@ def tune_hyperparameters(input_csv, output_file, log_file=None, progress_file=No
     tuner.save_results(tuning_results, output_file)
     
     tuner.logger.info("="*70)
-    tuner.logger.info("✅ TUNING COMPLETE")
+    tuner.logger.info("[OK] TUNING COMPLETE")
     tuner.logger.info("="*70)
     
     return tuning_results

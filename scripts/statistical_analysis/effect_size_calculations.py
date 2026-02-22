@@ -132,7 +132,7 @@ def compute_all_effect_sizes(ci_file, output_file):
     print("")
     
     if not ci_file.exists():
-        print(f"⚠ Confidence interval file not found: {ci_file}")
+        print(f"[WARNING] Confidence interval file not found: {ci_file}")
         print("Please run compute_confidence_intervals.py first.")
         return None
     
@@ -199,7 +199,7 @@ def compute_all_effect_sizes(ci_file, output_file):
                 }
                 
                 print(f"  {method1:12s} vs {method2:12s}:")
-                print(f"    Means: {mean1:.3f} vs {mean2:.3f} (Δ = {mean2-mean1:+.3f})")
+                print(f"    Means: {mean1:.3f} vs {mean2:.3f} (delta = {mean2-mean1:+.3f})")
                 print(f"    Cohen's d: {d:+.3f} ({magnitude} effect)")
     
     # Save results
@@ -208,7 +208,7 @@ def compute_all_effect_sizes(ci_file, output_file):
     
     print("")
     print("="*60)
-    print(f"✓ Results saved to: {output_file}")
+    print(f"[OK] Results saved to: {output_file}")
     print("="*60)
     print("")
     
@@ -220,9 +220,9 @@ def compute_all_effect_sizes(ci_file, output_file):
     print("")
     print("Magnitude interpretation:")
     print("  |d| < 0.2:  negligible effect")
-    print("  0.2 ≤ |d| < 0.5:  small effect")
-    print("  0.5 ≤ |d| < 0.8:  medium effect")
-    print("  |d| ≥ 0.8:  large effect")
+    print("  0.2 <= |d| < 0.5:  small effect")
+    print("  0.5 <= |d| < 0.8:  medium effect")
+    print("  |d| >= 0.8:  large effect")
     print("")
     print("Sign interpretation:")
     print("  Positive d: method1 performs better than method2")

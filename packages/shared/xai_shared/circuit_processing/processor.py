@@ -236,7 +236,7 @@ def process_circuit(config, output_dir='.', skip_graph=False):
             logger.debug(f"Attempting standard parsing with default library")
             c = nl.read_netlist(str(vpath), name=verilog_name, fmt='verilog', techlib=netlistx_techlib)
             timing['parse'] = time.perf_counter() - parse_start
-            logger.debug(f"✓ Successfully parsed with default settings in {timing['parse']:.3f}s")
+            logger.debug(f"[OK] Successfully parsed with default settings in {timing['parse']:.3f}s")
             
         except Exception as e:
             error_msg = str(e)
@@ -270,7 +270,7 @@ def process_circuit(config, output_dir='.', skip_graph=False):
                             techlib=netlistx_techlib
                         )
                         timing['parse'] = time.perf_counter() - parse_start
-                        logger.info(f"✓ Successfully parsed after extraction discovery in {timing['parse']:.3f}s")
+                        logger.info(f"[OK] Successfully parsed after extraction discovery in {timing['parse']:.3f}s")
                         
                     except Exception as retry_error:
                         logger.error(f"Failed on retry: {retry_error}")
@@ -318,7 +318,7 @@ def process_circuit(config, output_dir='.', skip_graph=False):
         
         # Sum only numeric timing values (exclude dict breakdowns)
         total_time = sum(v for v in timing.values() if isinstance(v, (int, float)))
-        logger.info(f'✓ {base_name} complete - CSV saved to {csv_output}')
+        logger.info(f'[OK] {base_name} complete - CSV saved to {csv_output}')
         logger.info(f'  Timing: Parse={timing.get("parse", 0):.2f}s, Merge={timing["merge_cells"]:.2f}s, Metrics={timing["extract_metrics"]:.2f}s, Total={total_time:.2f}s')
         return True
         
@@ -460,13 +460,13 @@ def process_batch(config_dict, output_dir='.', skip_graph=False, parallel=True, 
             # Aggregate results
             for result in results:
                 if result['status'] == 'completed':
-                    logger.info(f"[✓] {result['key']} completed in {result['elapsed']:.2f}s")
+                    logger.info(f"[OK] {result['key']} completed in {result['elapsed']:.2f}s")
                     successful += 1
                 elif result['status'] == 'skipped':
-                    logger.info(f"[⊘] {result['key']} skipped after {result['elapsed']:.2f}s")
+                    logger.info(f"[--] {result['key']} skipped after {result['elapsed']:.2f}s")
                     skipped += 1
                 elif result['status'] == 'failed':
-                    logger.error(f"[✗] {result['key']} failed after {result['elapsed']:.2f}s: {result['error']}")
+                    logger.error(f"[FAIL] {result['key']} failed after {result['elapsed']:.2f}s: {result['error']}")
                     failed += 1
         
         except Exception as e:
@@ -480,15 +480,15 @@ def process_batch(config_dict, output_dir='.', skip_graph=False, parallel=True, 
                 try:
                     if process_circuit(config, output_dir, skip_graph):
                         elapsed = time.time() - circuit_start
-                        logger.info(f"  ✓ Completed in {elapsed:.2f}s")
+                        logger.info(f"  [OK] Completed in {elapsed:.2f}s")
                         successful += 1
                     else:
                         elapsed = time.time() - circuit_start
-                        logger.info(f"  ⊘ Skipped after {elapsed:.2f}s")
+                        logger.info(f"  -- Skipped after {elapsed:.2f}s")
                         skipped += 1
                 except Exception as e:
                     elapsed = time.time() - circuit_start
-                    logger.error(f"✗ Failed after {elapsed:.2f}s: {e}")
+                    logger.error(f"[FAIL] Failed after {elapsed:.2f}s: {e}")
                     failed += 1
     
     else:
@@ -503,23 +503,23 @@ def process_batch(config_dict, output_dir='.', skip_graph=False, parallel=True, 
             try:
                 if process_circuit(config, output_dir, skip_graph):
                     elapsed = time.time() - circuit_start
-                    logger.info(f"  ✓ Completed in {elapsed:.2f}s")
+                    logger.info(f"  [OK] Completed in {elapsed:.2f}s")
                     successful += 1
                 else:
                     elapsed = time.time() - circuit_start
-                    logger.info(f"  ⊘ Skipped after {elapsed:.2f}s")
+                    logger.info(f"  -- Skipped after {elapsed:.2f}s")
                     skipped += 1
             except Exception as e:
                 elapsed = time.time() - circuit_start
-                logger.error(f"✗ Failed after {elapsed:.2f}s: {e}")
+                logger.error(f"[FAIL] Failed after {elapsed:.2f}s: {e}")
                 failed += 1
     
     total_time = time.time() - start_time
     logger.info(f"\n{'='*60}")
     logger.info(f"Batch processing complete (Total time: {total_time:.2f}s)")
-    logger.info(f"  ✓ Successful: {successful}")
-    logger.info(f"  ✗ Failed: {failed}")
-    logger.info(f"  ⊘ Skipped: {skipped}")
+    logger.info(f"  [OK] Successful: {successful}")
+    logger.info(f"  [FAIL] Failed: {failed}")
+    logger.info(f"  -- Skipped: {skipped}")
     logger.info(f"  Average time per circuit: {total_time/total:.2f}s")
     logger.info(f"  Speedup: {total_time/total * total / total_time:.1f}x (vs theoretical sequential)")
     logger.info(f"{'='*60}")

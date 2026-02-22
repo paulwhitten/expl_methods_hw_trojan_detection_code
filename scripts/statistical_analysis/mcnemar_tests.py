@@ -151,11 +151,11 @@ def compute_all_mcnemar_tests(results_dir, output_file):
     predictions = load_method_predictions(results_dir)
     
     if not predictions:
-        print("⚠ No prediction data found!")
+        print("[WARNING] No prediction data found!")
         print("This script will be ready to run once pipeline completes.")
         return None
     
-    print(f"✓ Loaded predictions from {len(predictions)} methods")
+    print(f"[OK] Loaded predictions from {len(predictions)} methods")
     for method, data in predictions.items():
         print(f"  - {method}: {len(data['predictions'])} samples")
     print("")
@@ -175,7 +175,7 @@ def compute_all_mcnemar_tests(results_dir, output_file):
             
             # Ensure same samples
             if len(pred1) != len(pred2) or len(pred1) != len(labels):
-                print(f"  ⚠ Sample count mismatch for {method1} vs {method2}")
+                print(f"  [WARNING] Sample count mismatch for {method1} vs {method2}")
                 continue
             
             result = compute_mcnemar_test(
@@ -189,8 +189,8 @@ def compute_all_mcnemar_tests(results_dir, output_file):
             
             print(f"  {method1:12s} vs {method2:12s}:")
             print(f"    Accuracies: {result['accuracy_method1']:.3f} vs {result['accuracy_method2']:.3f} "
-                  f"(Δ = {result['accuracy_difference']:+.3f})")
-            print(f"    McNemar: χ² = {result['statistic']:.3f}, p = {result['p_value']:.4f} {result['significance']}")
+                  f"(delta = {result['accuracy_difference']:+.3f})")
+            print(f"    McNemar: chi2 = {result['statistic']:.3f}, p = {result['p_value']:.4f} {result['significance']}")
             print(f"    {result['interpretation']}")
             print("")
     
@@ -199,7 +199,7 @@ def compute_all_mcnemar_tests(results_dir, output_file):
         json.dump(test_results, f, indent=2)
     
     print("="*60)
-    print(f"✓ Results saved to: {output_file}")
+    print(f"[OK] Results saved to: {output_file}")
     print("="*60)
     print("")
     

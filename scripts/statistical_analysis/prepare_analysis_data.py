@@ -33,11 +33,11 @@ def prepare_method1_data(models_dir):
     output_file = method1_dir / "kb_test_results.json"
     
     if not pred_file.exists():
-        print(f"⚠️  Method 1 predictions not found: {pred_file}")
+        print(f"[WARNING] Method 1 predictions not found: {pred_file}")
         return False
         
     if not label_file.exists():
-        print(f"⚠️  Method 1 labels not found: {label_file}")
+        print(f"[WARNING] Method 1 labels not found: {label_file}")
         return False
     
     # Load data
@@ -50,7 +50,7 @@ def prepare_method1_data(models_dir):
     preds_array = np.array(preds_per_arch)
     n_architectures, n_samples = preds_array.shape
     
-    print(f"Method 1: {n_architectures} architectures × {n_samples} samples")
+    print(f"Method 1: {n_architectures} architectures x {n_samples} samples")
     
     # Ensemble predictions: majority vote across architectures
     # For each sample, count how many architectures predict trojan (1)
@@ -77,7 +77,7 @@ def prepare_method1_data(models_dir):
     with open(output_file, 'w') as f:
         json.dump(result, f, indent=2)
     
-    print(f"  ✓ Created: {output_file}")
+    print(f"  [OK] Created: {output_file}")
     return True
 
 
@@ -94,7 +94,7 @@ def prepare_method2_data(models_dir):
     output_file = method2_dir / "classification_results.json"
     
     if not pred_file.exists():
-        print(f"⚠️  Method 2 predictions not found: {pred_file}")
+        print(f"[WARNING] Method 2 predictions not found: {pred_file}")
         return False
     
     # Check if output already exists and is up to date
@@ -115,7 +115,7 @@ def prepare_method2_data(models_dir):
     with open(output_file, 'w') as f:
         json.dump(data, f, indent=2)
     
-    print(f"  ✓ Created: {output_file}")
+    print(f"  [OK] Created: {output_file}")
     return True
 
 
@@ -139,7 +139,7 @@ def main():
     
     models_dir = Path(args.models_dir)
     if not models_dir.exists():
-        print(f"❌ Error: Models directory not found: {models_dir}")
+        print(f"ERROR: Models directory not found: {models_dir}")
         print("   Make sure the pipeline has been run first.")
         return 1
     
@@ -152,13 +152,13 @@ def main():
     print("")
     
     if method1_success and method2_success:
-        print("✓ Data preparation complete!")
+        print("[OK] Data preparation complete!")
         print("")
         print("Ready for statistical analysis:")
         print("  ./run_complete_analysis.sh")
         return 0
     else:
-        print("⚠️  Some data preparation steps failed")
+        print("[WARNING] Some data preparation steps failed")
         print("   Statistical analysis may not work correctly")
         return 1
 

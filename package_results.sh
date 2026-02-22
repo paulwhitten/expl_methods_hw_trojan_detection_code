@@ -1,6 +1,6 @@
 #!/bin/bash
 #
-# package_results.sh — Bundle all pipeline and analysis results into a tarball
+# package_results.sh -- Bundle all pipeline and analysis results into a tarball
 #
 # Usage:
 #   1. Run the full pipeline:
@@ -12,7 +12,6 @@
 #
 # Output: results_<hostname>_YYYYMMDD_HHMMSS.tar.gz
 #
-# Requested by: i9_manager (2026-02-21)
 # Purpose: Cross-machine comparison of pipeline outputs
 
 set -euo pipefail
@@ -209,6 +208,5 @@ echo "  Text files:  ${TXT_COUNT}"
 echo "  Other:       ${OTHER_COUNT}"
 echo ""
 echo "To inspect: tar -tzf ${TARBALL}"
-echo "To copy to mailbox: cp ${TARBALL} ../2025-12-external-mailbox/mailbox/attachments/"
 echo ""
 echo "Done."

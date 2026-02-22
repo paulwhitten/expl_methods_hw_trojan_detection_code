@@ -89,7 +89,7 @@ Note: XGBoost trains 350x faster than SVM (58 seconds vs 5.7 hours)
     
     print()
     print("="*80)
-    print("✓ Training Complete!")
+    print("[OK] Training Complete!")
     print("="*80)
     print(f"Model saved to: {args.output_dir}/xgboost_model.pkl")
     print(f"Metadata saved to: {args.output_dir}/xgboost_metadata.json")

@@ -104,7 +104,7 @@ def _extract_m2_timing(data):
     metrics = data.get('method2_metrics', {})
     # Prefer isolated explain_time
     if 'explain_time_per_sample_ms' in metrics:
-        return metrics['explain_time_per_sample_ms'] / 1000  # ms → s
+        return metrics['explain_time_per_sample_ms'] / 1000  # ms -> s
     return None
 
 
@@ -372,12 +372,12 @@ def generate_report(analyses):
     
     report.append(f"\nExplainability:")
     report.append(f"  Coverage: {100*m1['explanation_coverage']:.1f}% ({m1['total_samples']:,} samples)")
-    report.append(f"  ✓ FULL COVERAGE - Every sample has property-based explanation")
+    report.append(f"  [OK] FULL COVERAGE - Every sample has property-based explanation")
     if m1.get('avg_time_per_sample') is not None:
         report.append(f"  Avg optimize time per property: {m1['avg_time_per_sample']:.4f}s ({1000*m1['avg_time_per_sample']:.3f} ms)")
     report.append(f"\nTop 5 Properties by TPR:")
     for prop, tpr in m1['top_properties']:
-        report.append(f"  • {prop}: TPR={tpr:.3f}")
+        report.append(f"  * {prop}: TPR={tpr:.3f}")
     
     # Method 2
     report.append("\n" + "="*80)
@@ -387,10 +387,10 @@ def generate_report(analyses):
     
     # Show threshold optimization status
     if m2.get('optimized'):
-        report.append(f"\n✅ USING OPTIMIZED THRESHOLD: {m2['threshold']:.3f}")
+        report.append(f"\n[OK] USING OPTIMIZED THRESHOLD: {m2['threshold']:.3f}")
         report.append(f"\nOptimized Performance:")
     else:
-        report.append(f"\n⚠️  USING DEFAULT THRESHOLD: {m2['threshold']}")
+        report.append(f"\n[WARNING] USING DEFAULT THRESHOLD: {m2['threshold']}")
         report.append(f"\nClassification Performance:")
     
     report.append(f"  Accuracy: {100*m2['accuracy']:.2f}%")
@@ -402,9 +402,9 @@ def generate_report(analyses):
     if m2.get('optimized'):
         imp = m2['improvement']
         report.append(f"\nImprovement vs Baseline (threshold=0.5):")
-        report.append(f"  Precision: {100*m2['baseline_metrics']['precision']:.2f}% → {100*m2['precision']:.2f}% (+{imp['precision_gain_percent']:.1f}%)")
-        report.append(f"  Recall: {100*m2['baseline_metrics']['recall']:.2f}% → {100*m2['recall']:.2f}% ({imp['recall_change_percent']:.1f}%)")
-        report.append(f"  F1 Score: {m2['baseline_metrics']['f1_score']:.4f} → {m2['f1_score']:.4f} (+{imp['f1_gain_percent']:.1f}%)")
+        report.append(f"  Precision: {100*m2['baseline_metrics']['precision']:.2f}% -> {100*m2['precision']:.2f}% (+{imp['precision_gain_percent']:.1f}%)")
+        report.append(f"  Recall: {100*m2['baseline_metrics']['recall']:.2f}% -> {100*m2['recall']:.2f}% ({imp['recall_change_percent']:.1f}%)")
+        report.append(f"  F1 Score: {m2['baseline_metrics']['f1_score']:.4f} -> {m2['f1_score']:.4f} (+{imp['f1_gain_percent']:.1f}%)")
         report.append(f"  False Positives Reduced: {imp['false_positives_reduced']} ({imp['false_positives_reduction_percent']:.1f}%)")
     
     report.append(f"\nConfusion Matrix:")
@@ -418,7 +418,7 @@ def generate_report(analyses):
     
     report.append(f"\nExplainability:")
     report.append(f"  Coverage: {100*m2['explanation_coverage']:.1f}%")
-    report.append(f"  ⚠ NO INHERENT EXPLANATIONS - Requires LIME/SHAP")
+    report.append(f"  [WARNING] NO INHERENT EXPLANATIONS - Requires LIME/SHAP")
     if m2.get('avg_time_per_sample') is not None:
         report.append(f"  Avg explain time per sample: {m2['avg_time_per_sample']:.4f}s ({1000*m2['avg_time_per_sample']:.3f} ms)")
     
@@ -430,15 +430,15 @@ def generate_report(analyses):
     report.append(f"\nExplanation Generation:")
     report.append(f"  Total explanations: {m3['explanations_generated']:,}")
     report.append(f"  Coverage: {100*m3['explanation_coverage']:.2f}% of test set")
-    report.append(f"  ⚠ PARTIAL COVERAGE - Only first 500 samples explained")
+    report.append(f"  [WARNING] PARTIAL COVERAGE - Only first 500 samples explained")
     report.append(f"  Avg time per sample: {m3['avg_time_per_sample']:.4f}s")
     report.append(f"\nTrojan Coverage:")
     report.append(f"  Trojans explained: {m3['trojans_explained']} / {m3['total_trojans']}")
     report.append(f"  Trojan coverage: {100*m3['trojan_coverage']:.1f}%")
-    report.append(f"  ⚠ Only {m3['trojans_explained']} trojan sample(s) have LIME explanations")
+    report.append(f"  [WARNING] Only {m3['trojans_explained']} trojan sample(s) have LIME explanations")
     report.append(f"\nTop 5 Features (by #1 ranking frequency):")
     for feat, pct in m3['top_features']:
-        report.append(f"  • {feat}: {pct:.1f}%")
+        report.append(f"  * {feat}: {pct:.1f}%")
     
     # Method 4
     report.append("\n" + "="*80)
@@ -448,16 +448,16 @@ def generate_report(analyses):
     report.append(f"\nExplanation Generation:")
     report.append(f"  Total explanations: {m4['explanations_generated']:,}")
     report.append(f"  Coverage: {100*m4['explanation_coverage']:.2f}% of test set")
-    report.append(f"  ⚠ PARTIAL COVERAGE - Only first 500 samples explained")
+    report.append(f"  [WARNING] PARTIAL COVERAGE - Only first 500 samples explained")
     report.append(f"  Avg time per sample: {m4['avg_time_per_sample']:.6f}s")
     report.append(f"  Speed advantage: {m3['avg_time_per_sample']/m4['avg_time_per_sample']:.1f}x faster than LIME")
     report.append(f"\nTrojan Coverage:")
     report.append(f"  Trojans explained: {m4['trojans_explained']} / {m4['total_trojans']}")
     report.append(f"  Trojan coverage: {100*m4['trojan_coverage']:.1f}%")
-    report.append(f"  ⚠ Only {m4['trojans_explained']} trojan sample(s) have SHAP explanations")
+    report.append(f"  [WARNING] Only {m4['trojans_explained']} trojan sample(s) have SHAP explanations")
     report.append(f"\nTop 5 Features (by avg |SHAP| value):")
     for feat, importance in m4['top_features']:
-        report.append(f"  • {feat}: {importance:.4f}")
+        report.append(f"  * {feat}: {importance:.4f}")
     
     # Method 5
     if analyses.get('method5') is not None:
@@ -470,9 +470,9 @@ def generate_report(analyses):
         report.append(f"  Total explanations: {m5['explanations_generated']:,}")
         report.append(f"  Coverage: {100*m5['explanation_coverage']:.2f}% of test set")
         if m5['explanation_coverage'] >= 1.0:
-            report.append(f"  ✓ FULL COVERAGE - All samples explained")
+            report.append(f"  [OK] FULL COVERAGE - All samples explained")
         else:
-            report.append(f"  ⚠ PARTIAL COVERAGE - {m5['explanations_generated']} samples explained")
+            report.append(f"  [WARNING] PARTIAL COVERAGE - {m5['explanations_generated']} samples explained")
         report.append(f"  Avg time per sample: {m5['avg_time_per_sample']:.6f}s")
         
         # Speed comparison
@@ -489,7 +489,7 @@ def generate_report(analyses):
         
         report.append(f"\nTop 5 Features (by global importance):")
         for feat, importance in m5['top_features']:
-            report.append(f"  • {feat}: {100*importance:.2f}%")
+            report.append(f"  * {feat}: {100*importance:.2f}%")
     
     # Key Observations
     report.append("\n" + "="*80)
@@ -497,58 +497,58 @@ def generate_report(analyses):
     report.append("="*80)
     
     report.append("\n1. EXPLANATION COVERAGE DISPARITY:")
-    report.append(f"   • Method 1: 100% coverage ({m1['total_samples']:,} samples)")
-    report.append(f"   • Method 2: 0% coverage (black box)")
-    report.append(f"   • Method 3: {100*m3['explanation_coverage']:.2f}% coverage ({m3['explanations_generated']} samples)")
-    report.append(f"   • Method 4: {100*m4['explanation_coverage']:.2f}% coverage ({m4['explanations_generated']} samples)")
+    report.append(f"   * Method 1: 100% coverage ({m1['total_samples']:,} samples)")
+    report.append(f"   * Method 2: 0% coverage (black box)")
+    report.append(f"   * Method 3: {100*m3['explanation_coverage']:.2f}% coverage ({m3['explanations_generated']} samples)")
+    report.append(f"   * Method 4: {100*m4['explanation_coverage']:.2f}% coverage ({m4['explanations_generated']} samples)")
     if analyses.get('method5') is not None:
         m5 = analyses['method5']
-        report.append(f"   • Method 5: {100*m5['explanation_coverage']:.2f}% coverage ({m5['explanations_generated']:,} samples)")
+        report.append(f"   * Method 5: {100*m5['explanation_coverage']:.2f}% coverage ({m5['explanations_generated']:,} samples)")
     
     report.append("\n2. TROJAN SAMPLE EXPLANATIONS:")
-    report.append(f"   ⚠ CRITICAL: Only {m3['trojans_explained']}/{m3['total_trojans']} trojans have LIME/SHAP explanations")
+    report.append(f"   [WARNING] CRITICAL: Only {m3['trojans_explained']}/{m3['total_trojans']} trojans have LIME/SHAP explanations")
     report.append(f"   This is because LIME/SHAP only explained first 500 samples (mostly clean)")
     report.append(f"   For production, should generate explanations for ALL flagged trojans!")
     
     report.append("\n3. PERFORMANCE TRADEOFFS:")
     if m1.get('avg_time_per_sample') is not None:
-        report.append(f"   • Property Ensemble (M1): {m1['avg_time_per_sample']:.4f}s/property = {m1['avg_time_per_sample']*1000:.3f} ms/property")
+        report.append(f"   * Property Ensemble (M1): {m1['avg_time_per_sample']:.4f}s/property = {m1['avg_time_per_sample']*1000:.3f} ms/property")
     if m2.get('avg_time_per_sample') is not None:
-        report.append(f"   • Case-Based (M2): {m2['avg_time_per_sample']:.4f}s/sample = {m2['avg_time_per_sample']*1000:.3f} ms/sample")
-    report.append(f"   • LIME (M3): {m3['avg_time_per_sample']:.4f}s/sample = {m3['avg_time_per_sample']*11392:.1f}s for full test set")
-    report.append(f"   • SHAP (M4): {m4['avg_time_per_sample']:.6f}s/sample = {m4['avg_time_per_sample']*11392:.1f}s for full test set")
+        report.append(f"   * Case-Based (M2): {m2['avg_time_per_sample']:.4f}s/sample = {m2['avg_time_per_sample']*1000:.3f} ms/sample")
+    report.append(f"   * LIME (M3): {m3['avg_time_per_sample']:.4f}s/sample = {m3['avg_time_per_sample']*11392:.1f}s for full test set")
+    report.append(f"   * SHAP (M4): {m4['avg_time_per_sample']:.6f}s/sample = {m4['avg_time_per_sample']*11392:.1f}s for full test set")
     if analyses.get('method5') is not None:
         m5 = analyses['method5']
-        report.append(f"   • Gradient Attribution: {m5['avg_time_per_sample']:.6f}s/sample = {m5['avg_time_per_sample']*11392:.1f}s for full test set")
-        report.append(f"   • Method 5 is FASTEST - {m4['avg_time_per_sample']/m5['avg_time_per_sample']:.1f}x faster than SHAP!")
-    report.append(f"   • Method 1: Built-in explanations (no extra cost)")
+        report.append(f"   * Gradient Attribution: {m5['avg_time_per_sample']:.6f}s/sample = {m5['avg_time_per_sample']*11392:.1f}s for full test set")
+        report.append(f"   * Method 5 is FASTEST - {m4['avg_time_per_sample']/m5['avg_time_per_sample']:.1f}x faster than SHAP!")
+    report.append(f"   * Method 1: Built-in explanations (no extra cost)")
     
     report.append("\n4. FEATURE IMPORTANCE CONSENSUS:")
     report.append(f"   Top features across methods (note ranking differences):")
-    report.append(f"   • LIME: PO ranked #1 in {m3['top_features'][0][1]:.1f}% of samples")
-    report.append(f"   • SHAP: PO has highest avg |SHAP| = {m4['top_features'][0][1]:.4f}")
+    report.append(f"   * LIME: PO ranked #1 in {m3['top_features'][0][1]:.1f}% of samples")
+    report.append(f"   * SHAP: PO has highest avg |SHAP| = {m4['top_features'][0][1]:.4f}")
     if analyses.get('method5') is not None:
         m5 = analyses['method5']
         # Show top 2 features from gradient
-        report.append(f"   • Gradient Attribution: {m5['top_features'][0][0]} = {100*m5['top_features'][0][1]:.2f}%, {m5['top_features'][1][0]} = {100*m5['top_features'][1][1]:.2f}%")
-        report.append(f"   ⚠ NOTE: Gradient ranks LGFi highest, LIME/SHAP rank PO highest")
+        report.append(f"   * Gradient Attribution: {m5['top_features'][0][0]} = {100*m5['top_features'][0][1]:.2f}%, {m5['top_features'][1][0]} = {100*m5['top_features'][1][1]:.2f}%")
+        report.append(f"   [WARNING] NOTE: Gradient ranks LGFi highest, LIME/SHAP rank PO highest")
         report.append(f"   This reflects different attribution mechanisms (global vs local)")
     else:
-        report.append(f"   • All methods agree: PRIMARY OUTPUTS (PO) are most critical")
-    report.append(f"   • Validates: Trojans primarily affect output behavior and flip-flop states")
+        report.append(f"   * All methods agree: PRIMARY OUTPUTS (PO) are most critical")
+    report.append(f"   * Validates: Trojans primarily affect output behavior and flip-flop states")
     
     report.append("\n5. CLASSIFICATION ACCURACY:")
-    report.append(f"   • Method 2 (XGBoost): {100*m2['accuracy']:.2f}% accuracy")
-    report.append(f"   • Method 1 (Ensemble): {100*m1['accuracy']:.2f}% accuracy")
+    report.append(f"   * Method 2 (XGBoost): {100*m2['accuracy']:.2f}% accuracy")
+    report.append(f"   * Method 1 (Ensemble): {100*m1['accuracy']:.2f}% accuracy")
     if analyses.get('method5') is not None:
         m5 = analyses['method5']
         m5_acc = m5.get('model_accuracy', None)
         if m5_acc:
-            report.append(f"   • Method 5 reports: {100*m5_acc:.2f}% accuracy")
+            report.append(f"   * Method 5 reports: {100*m5_acc:.2f}% accuracy")
             if abs(m5_acc - m2['accuracy']) > 0.01:  # >1% difference
-                report.append(f"   ⚠ WARNING: Method 5 and Method 2 use same model but report different accuracy!")
+                report.append(f"   WARNING: Method 5 and Method 2 use same model but report different accuracy!")
                 report.append(f"   Verify Method 5 is evaluating on test set, not training set")
-    report.append(f"   • Method 2 achieves highest accuracy but needs SHAP for explanations")
+    report.append(f"   * Method 2 achieves highest accuracy but needs SHAP for explanations")
     
     # Recommendations
     report.append("\n" + "="*80)
@@ -556,36 +556,36 @@ def generate_report(analyses):
     report.append("="*80)
     
     report.append("\n1. FOR PRODUCTION DEPLOYMENT:")
-    report.append("   • Use Method 2 (XGBoost) for classification (97.19% accuracy)")
+    report.append("   * Use Method 2 (XGBoost) for classification (97.19% accuracy)")
     if analyses.get('method5') is not None:
-        report.append("   • Use Method 5 (Gradient Attribution) for ULTRA-FAST explanations")
-        report.append("   • Fallback to SHAP for more detailed local explanations if needed")
+        report.append("   * Use Method 5 (Gradient Attribution) for ULTRA-FAST explanations")
+        report.append("   * Fallback to SHAP for more detailed local explanations if needed")
     else:
-        report.append("   • Generate SHAP explanations ON-DEMAND for flagged trojans")
-    report.append("   • Use Method 1 for deep investigation when needed")
+        report.append("   * Generate SHAP explanations ON-DEMAND for flagged trojans")
+    report.append("   * Use Method 1 for deep investigation when needed")
     
     report.append("\n2. FIX EXPLANATION COVERAGE:")
-    report.append("   • CRITICAL: Generate SHAP explanations for ALL trojan samples")
-    report.append("   • Currently only 1 trojan has explanation (2.2% coverage)")
-    report.append("   • Should explain at minimum all 46 trojans + flagged false positives")
+    report.append("   * CRITICAL: Generate SHAP explanations for ALL trojan samples")
+    report.append("   * Currently only 1 trojan has explanation (2.2% coverage)")
+    report.append("   * Should explain at minimum all 46 trojans + flagged false positives")
     if analyses.get('method5') is not None:
         m5 = analyses['method5']
         if m5['explanation_coverage'] >= 1.0:
-            report.append(f"   • ✓ Method 5 has FULL COVERAGE ({m5['explanations_generated']} samples)")
+            report.append(f"   * [OK] Method 5 has FULL COVERAGE ({m5['explanations_generated']} samples)")
     
     report.append("\n3. OPTIMIZE PERFORMANCE:")
     if analyses.get('method5') is not None:
         m5 = analyses['method5']
         shap_vs_grad = m4['avg_time_per_sample'] / m5['avg_time_per_sample']
-        report.append(f"   • Gradient Attribution is FASTEST: {shap_vs_grad:.1f}x faster than SHAP")
-        report.append(f"   • Full test set with Method 5: ~{m5['avg_time_per_sample']*11392:.1f}s (INSTANT)")
+        report.append(f"   * Gradient Attribution is FASTEST: {shap_vs_grad:.1f}x faster than SHAP")
+        report.append(f"   * Full test set with Method 5: ~{m5['avg_time_per_sample']*11392:.1f}s (INSTANT)")
     else:
-        report.append("   • SHAP is 18x faster than LIME (0.001s vs 0.018s)")
-    report.append("   • Full test set SHAP: ~11 seconds (acceptable)")
-    report.append("   • Consider batch explanation generation for all flagged samples")
+        report.append("   * SHAP is 18x faster than LIME (0.001s vs 0.018s)")
+    report.append("   * Full test set SHAP: ~11 seconds (acceptable)")
+    report.append("   * Consider batch explanation generation for all flagged samples")
     
     report.append("\n4. MULTI-METHOD VALIDATION:")
-    report.append("   • For high-stakes decisions, compare all methods:")
+    report.append("   * For high-stakes decisions, compare all methods:")
     report.append("     - Method 2: Initial classification")
     if analyses.get('method5') is not None:
         report.append("     - Method 5: Instant global attribution (Gradient)")

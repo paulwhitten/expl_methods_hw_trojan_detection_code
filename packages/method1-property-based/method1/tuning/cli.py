@@ -9,7 +9,7 @@ from .tune import tune_hyperparameters
 def main():
     """Main entry point for method1-tune command"""
     parser = argparse.ArgumentParser(
-        description='Tune SVM hyperparameters on aggregated/deduplicated training data'
+        description='Tune hyperparameters on aggregated/deduplicated training data'
     )
     parser.add_argument('-i', '--input', required=True,
                        help='Input train.csv from aggregate_training_data.py')
@@ -22,7 +22,7 @@ def main():
     parser.add_argument('-j', '--jobs', type=int, default=None,
                        help='Number of parallel jobs (default: cpu_count - 1)')
     parser.add_argument('--grid-size', type=int, default=50,
-                       help='Grid size for C and gamma (default: 50, creates 50×50=2500 combinations)')
+                       help='Grid size for C and gamma (default: 50, creates 50x50=2500 combinations)')
     parser.add_argument('--progress-dir', default=None,
                        help='Directory for per-property progress files')
     parser.add_argument('--property-start', type=int, default=0,

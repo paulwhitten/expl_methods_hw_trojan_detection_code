@@ -11,8 +11,8 @@ Research implementation for explainable AI-based hardware trojan detection using
 
 ```bash
 # 1. Clone and navigate
-git clone <repository-url>
-cd explainable_hw_trojan_detection_pipeline
+git clone https://github.com/paulwhitten/expl_methods_hw_trojan_detection_code.git
+cd expl_methods_hw_trojan_detection_code
 
 # 2. Install (auto-detects OS and dependencies)
 ./scripts/setup_environment.sh

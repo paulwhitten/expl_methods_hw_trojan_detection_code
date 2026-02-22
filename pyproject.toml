@@ -26,10 +26,7 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = ""
-Documentation = ""
-Repository = ""
-"Bug Tracker" = ""
+Repository = "https://github.com/paulwhitten/expl_methods_hw_trojan_detection_code"
 
 [tool.pytest.ini_options]
 testpaths = ["packages/*/tests"]

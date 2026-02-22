@@ -18,24 +18,24 @@ pip install -e .
 Circuit parsing and feature extraction using CircuitGraph.
 
 **Files to migrate:**
-- `process_circuit.py` → `circuit_processing/processor.py`
-- `blackbox_definitions.py` → `circuit_processing/blackbox.py`
+- `process_circuit.py` -> `circuit_processing/processor.py`
+- `blackbox_definitions.py` -> `circuit_processing/blackbox.py`
 
 ### `data_handling`
 CSV aggregation, splitting, and data management.
 
 **Files to migrate:**
-- `aggregate_training_data.py` → `data_handling/aggregate.py`
-- `csv_01_fix_max.py` → `data_handling/fix_max.py`
-- `csv_02_shuffle.py` → `data_handling/shuffle.py`
-- `csv_03_split_test.py` → `data_handling/split.py`
+- `aggregate_training_data.py` -> `data_handling/aggregate.py`
+- `csv_01_fix_max.py` -> `data_handling/fix_max.py`
+- `csv_02_shuffle.py` -> `data_handling/shuffle.py`
+- `csv_03_split_test.py` -> `data_handling/split.py`
 
 ### `evaluation`
 Model evaluation and metrics computation.
 
 **Files to migrate:**
-- `evaluate_accuracy.py` → `evaluation/accuracy.py`
-- `quantitative_explainability_metrics.py` → `evaluation/metrics.py`
+- `evaluate_accuracy.py` -> `evaluation/accuracy.py`
+- `quantitative_explainability_metrics.py` -> `evaluation/metrics.py`
 
 ### `utils`
 Common utilities (config loading, logging, file operations).

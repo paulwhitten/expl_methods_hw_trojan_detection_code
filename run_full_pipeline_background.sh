@@ -33,7 +33,7 @@ elif [ -f "$SCRIPT_DIR/venv/bin/activate" ]; then
 elif [ -n "$VIRTUAL_ENV" ]; then
     VENV_ACTIVATE="$VIRTUAL_ENV/bin/activate"
 else
-    echo "⚠ No virtualenv found. Running without venv activation."
+    echo "[WARNING] No virtualenv found. Running without venv activation."
     VENV_ACTIVATE=""
 fi
 
@@ -65,7 +65,7 @@ echo ""
 sleep 2
 
 if ps -p $PID > /dev/null; then
-    echo "✓ Pipeline is running successfully!"
+    echo "[OK] Pipeline is running successfully!"
     echo ""
     echo "The pipeline will:"
     echo "  1. Process circuits (if needed)"
@@ -77,7 +77,7 @@ if ps -p $PID > /dev/null; then
     echo ""
     echo "Estimated time: 8-10 minutes (depending on CPU cores)"
 else
-    echo "✗ Pipeline failed to start. Check pipeline.log for errors:"
+    echo "[FAIL] Pipeline failed to start. Check pipeline.log for errors:"
     tail -20 pipeline.log
     exit 1
 fi

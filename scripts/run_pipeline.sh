@@ -70,8 +70,10 @@ elif [ "$CIRCUIT_COUNT" -gt 0 ]; then
 elif [ ! -f "$PROCESSED_DIR/train.csv" ]; then
     echo "Processing circuits and extracting features..."
     # Use --skip-graph to avoid slow GraphViz visualization generation
-    # Use -j 19 to process circuits in parallel using 19 cores (leave 1 free)
-    xai-process-circuit --batch --config "$CIRCUIT_CONFIGS" --output-dir "$DATA_DIR/circuits" --skip-graph -j 19
+    # Use all but one CPU core for parallel circuit processing
+    NCORES=$(( $(nproc 2>/dev/null || sysctl -n hw.ncpu 2>/dev/null || echo 4) - 1 ))
+    [ "$NCORES" -lt 1 ] && NCORES=1
+    xai-process-circuit --batch --config "$CIRCUIT_CONFIGS" --output-dir "$DATA_DIR/circuits" --skip-graph -j "$NCORES"
     
     echo "Aggregating training data..."
     xai-aggregate-data --folder "$DATA_DIR/circuits" --output "$PROCESSED_DIR"
@@ -101,11 +103,11 @@ with open('$PROCESSED_DIR/aggregation_summary.json') as f:
     diff = abs(train_pct - test_pct)
     
     if diff < 0.01:
-        print(f\"  ✓ Excellent stratification (difference: {diff:.4f}%)\")
+        print(f\"  [OK] Excellent stratification (difference: {diff:.4f}%)\")
     elif diff < 0.1:
-        print(f\"  ✓ Good stratification (difference: {diff:.4f}%)\")
+        print(f\"  [OK] Good stratification (difference: {diff:.4f}%)\")
     else:
-        print(f\"  ⚠️  Stratification could be better (difference: {diff:.4f}%)\")
+        print(f\"  [WARNING] Stratification could be better (difference: {diff:.4f}%)\")
 "
 fi
 

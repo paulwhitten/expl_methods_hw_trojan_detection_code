@@ -16,21 +16,21 @@ if ! command -v python3 &> /dev/null; then
     echo "ERROR: Python 3 not found. Please install Python 3.8+"
     exit 1
 fi
-echo "✓ Python 3 found: $(python3 --version)"
+echo "[OK] Python 3 found: $(python3 --version)"
 
 # Check Node.js
 if ! command -v node &> /dev/null; then
     echo "WARNING: Node.js not found. Some features may not work."
     echo "  Install: https://nodejs.org/"
 else
-    echo "✓ Node.js found: $(node --version)"
+    echo "[OK] Node.js found: $(node --version)"
 fi
 
 # Check npm
 if ! command -v npm &> /dev/null; then
     echo "WARNING: npm not found. Some features may not work."
 else
-    echo "✓ npm found: $(npm --version)"
+    echo "[OK] npm found: $(npm --version)"
 fi
 
 # Check cargo (for Rust version of data-acquisition)
@@ -38,7 +38,7 @@ if ! command -v cargo &> /dev/null; then
     echo "Note: Cargo (Rust) not found. Rust downloader won't be available."
     echo "  Install: https://rustup.rs/"
 else
-    echo "✓ Cargo found: $(cargo --version)"
+    echo "[OK] Cargo found: $(cargo --version)"
 fi
 
 # Check git
@@ -46,7 +46,7 @@ if ! command -v git &> /dev/null; then
     echo "ERROR: git not found. Please install git."
     exit 1
 fi
-echo "✓ git found: $(git --version)"
+echo "[OK] git found: $(git --version)"
 
 # Detect package manager
 PKG_MANAGER=""
@@ -98,9 +98,9 @@ if [ "$PKG_MANAGER" = "apt-get" ] || [ "$PKG_MANAGER" = "dnf" ] || [ "$PKG_MANAG
                 sudo yum install -y python3-devel
                 ;;
         esac
-        echo "✓ Python development headers installed"
+        echo "[OK] Python development headers installed"
     else
-        echo "✓ Python development headers found"
+        echo "[OK] Python development headers found"
     fi
 fi
 
@@ -118,9 +118,9 @@ if ! python3 -c "import venv" 2>/dev/null; then
                 # Debian/Ubuntu uses version-specific package names (e.g. python3.10-venv)
                 # Try version-specific first, fall back to generic python3-venv
                 if sudo apt-get update -qq && sudo apt-get install -y "python${PYTHON_MINOR}-venv" 2>/dev/null; then
-                    echo "✓ python${PYTHON_MINOR}-venv installed"
+                    echo "[OK] python${PYTHON_MINOR}-venv installed"
                 elif sudo apt-get install -y python3-venv 2>/dev/null; then
-                    echo "✓ python3-venv installed"
+                    echo "[OK] python3-venv installed"
                 else
                     echo "ERROR: Failed to install python venv. Try manually:"
                     echo "  sudo apt install python${PYTHON_MINOR}-venv"
@@ -169,7 +169,7 @@ if ! python3 -c "import venv" 2>/dev/null; then
         exit 1
     fi
 else
-    echo "✓ Python venv module available"
+    echo "[OK] Python venv module available"
 fi
 
 # Check GraphViz (required for pygraphviz Python package)
@@ -197,7 +197,7 @@ if ! command -v dot &> /dev/null; then
                 brew install graphviz
                 ;;
         esac
-        echo "✓ GraphViz installed"
+        echo "[OK] GraphViz installed"
     else
         echo "  WARNING: Could not detect package manager."
         echo "  Please install GraphViz manually:"
@@ -207,7 +207,7 @@ if ! command -v dot &> /dev/null; then
         echo "    macOS:         brew install graphviz"
     fi
 else
-    echo "✓ GraphViz found: $(dot -V 2>&1)"
+    echo "[OK] GraphViz found: $(dot -V 2>&1)"
 fi
 
 # Check unrar (for extracting Trust-Hub RAR archives)
@@ -235,7 +235,7 @@ if ! command -v unrar &> /dev/null; then
                 brew install unrar
                 ;;
         esac
-        echo "✓ unrar installed"
+        echo "[OK] unrar installed"
     else
         echo "  WARNING: Could not detect package manager."
         echo "  Please install unrar manually:"
@@ -245,7 +245,7 @@ if ! command -v unrar &> /dev/null; then
         echo "    macOS:         brew install unrar"
     fi
 else
-    echo "✓ unrar found: $(unrar --version | head -1)"
+    echo "[OK] unrar found: $(unrar --version | head -1)"
 fi
 
 # Initialize git if needed
@@ -253,7 +253,7 @@ if [ ! -d ".git" ]; then
     echo ""
     echo "Initializing git repository..."
     git init
-    echo "✓ Git repository initialized"
+    echo "[OK] Git repository initialized"
 fi
 
 # Create .gitignore if it doesn't exist
@@ -296,7 +296,7 @@ nohup.out
 .DS_Store
 Thumbs.db
 EOF
-    echo "✓ .gitignore created"
+    echo "[OK] .gitignore created"
 fi
 
 # Install packages

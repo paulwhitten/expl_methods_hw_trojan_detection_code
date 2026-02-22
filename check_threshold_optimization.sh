@@ -10,8 +10,9 @@ echo "========================================="
 echo ""
 
 # Check if pipeline is still running
-if ps -p 1520689 > /dev/null 2>&1; then
-    echo "⏳ Pipeline is still running (PID: 1520689)"
+PIPELINE_PID=$(pgrep -f run_pipeline.sh 2>/dev/null || true)
+if [ -n "$PIPELINE_PID" ]; then
+    echo "[WAIT] Pipeline is still running (PID: $PIPELINE_PID)"
     echo "   Run this script again after pipeline completes."
     echo ""
     echo "Current progress:"
@@ -19,7 +20,7 @@ if ps -p 1520689 > /dev/null 2>&1; then
     exit 0
 fi
 
-echo "✓ Pipeline completed!"
+echo "[OK] Pipeline completed!"
 echo ""
 
 # Check Phase 5 (Method 1) threshold optimization
@@ -29,7 +30,7 @@ echo "========================================="
 echo ""
 
 if [ -f "data/models/method1/optimal_thresholds.json" ]; then
-    echo "✓ Optimal thresholds file found"
+    echo "[OK] Optimal thresholds file found"
     echo ""
     
     # Extract performance metrics from JSON
@@ -64,7 +65,7 @@ for i in [0, 15, 30]:
               f"recall={prop['metrics']['recall']:.1%}")
 PYEOF
 else
-    echo "❌ Optimal thresholds file not found"
+    echo "[ERROR] Optimal thresholds file not found"
 fi
 
 echo ""
@@ -76,7 +77,7 @@ echo "========================================="
 echo ""
 
 if [ -f "data/models/method2/optimal_threshold.json" ]; then
-    echo "✓ Optimal threshold file found"
+    echo "[OK] Optimal threshold file found"
     echo ""
     
     python3 << 'PYEOF'
@@ -94,7 +95,7 @@ if 'performance' in data:
     print(f"\nProcessing time: {perf.get('processing_time_seconds', 'N/A'):.3f} seconds")
 PYEOF
 else
-    echo "❌ Optimal threshold file not found"
+    echo "[ERROR] Optimal threshold file not found"
 fi
 
 echo ""

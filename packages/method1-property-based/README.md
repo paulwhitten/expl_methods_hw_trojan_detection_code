@@ -2,7 +2,7 @@
 
 **Property-Based XAI for Hardware Trojan Detection**
 
-Ensemble of 31 SVM models using circuit property combinations.
+Ensemble of 31 XGBoost models using circuit property combinations.
 
 ---
 
@@ -28,7 +28,7 @@ method1-tune --input train.csv --output logs/hyperparameter_tuning_aggregate.jso
 ```
 
 **Files to migrate:**
-- `tune_hyperparameters_aggregate.py` → `tuning/tune.py`
+- `tune_hyperparameters_aggregate.py` -> `tuning/tune.py`
 
 ### Phase 2: Model Training
 ```bash
@@ -36,7 +36,7 @@ method1-train --input train.csv --params logs/hyperparameter_tuning_aggregate.js
 ```
 
 **Files to migrate:**
-- `train_property_based_model.py` → `training/train.py`
+- `train_property_based_model.py` -> `training/train.py`
 
 ### Phase 3: Knowledge Base Processing
 ```bash
@@ -44,7 +44,7 @@ method1-kb --input models_aggregate/ --output kb_output/
 ```
 
 **Files to migrate:**
-- `xai_process_kb.py` → `kb_processing/process.py`
+- `xai_process_kb.py` -> `kb_processing/process.py`
 
 ### Phase 4: Explanation Generation
 ```bash
@@ -52,7 +52,7 @@ method1-explain --input kb_output/ --output explanations_output/
 ```
 
 **Files to migrate:**
-- `xai_build_explanations.js` → `explanations/build.js`
+- `xai_build_explanations.js` -> `explanations/build.js`
 - Need Node.js wrapper or port to Python
 
 ---
@@ -68,7 +68,8 @@ method1/
 │
 ├── training/                  # Phase 2: Model training
 │   ├── __init__.py
-│   ├── train.py               # Train 31 SVM models
+│   ├── train.py               # Train 31 SVM models (legacy)
+│   ├── train_xgboost.py       # Train 31 XGBoost models (default)
 │   └── cli.py
 │
 ├── kb_processing/             # Phase 3: KB processing
@@ -130,7 +131,8 @@ explanations = generate_explanations(
 ## Dependencies
 
 - `xai-shared` - Shared infrastructure
-- `scikit-learn` - SVM models
+- `xgboost` - XGBoost models (default)
+- `scikit-learn` - SVM models (legacy)
 - `numpy`, `pandas` - Data handling
 - `scipy` - Statistical functions
 

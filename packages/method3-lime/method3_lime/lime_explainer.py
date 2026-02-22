@@ -396,12 +396,12 @@ Example:
         f.write("\nAverage Absolute LIME Weights:\n")
         for feature in sorted(avg_weights_summary.keys(), key=lambda x: avg_weights_summary[x]['mean'], reverse=True):
             stats = avg_weights_summary[feature]
-            f.write(f"  {feature}: {stats['mean']:.4f} ± {stats['std']:.4f} (range: {stats['min']:.4f}-{stats['max']:.4f})\n")
+            f.write(f"  {feature}: {stats['mean']:.4f} +/- {stats['std']:.4f} (range: {stats['min']:.4f}-{stats['max']:.4f})\n")
     
     # Print summary
     print()
     print("=" * 70)
-    print("✅ LIME Explanation Generation Complete!")
+    print("[OK] LIME Explanation Generation Complete!")
     print("=" * 70)
     print(f"Samples processed: {len(results)}")
     print(f"Output files:")

@@ -73,7 +73,7 @@ echo ""
 
 # Check if we're in the right directory
 if [ ! -f "scripts/analyze_methods_explainability.py" ]; then
-    echo "❌ ERROR: Must run from pipeline root directory"
+    echo "ERROR: Must run from pipeline root directory"
     echo "Current directory: $(pwd)"
     echo "Expected files: scripts/analyze_methods_explainability.py, run_complete_analysis.sh"
     exit 1
@@ -105,7 +105,7 @@ fi
 # If any files are missing, show error and exit
 if [ ${#MISSING_FILES[@]} -gt 0 ]; then
     echo ""
-    echo "❌ ERROR: Pipeline has not been run yet!"
+    echo "ERROR: Pipeline has not been run yet!"
     echo ""
     echo "Missing required files:"
     for file in "${MISSING_FILES[@]}"; do
@@ -129,27 +129,27 @@ if [ ${#MISSING_FILES[@]} -gt 0 ]; then
     echo "  - XAI explanations (LIME, SHAP, Gradient Attribution)"
     echo ""
     echo "Note: prepare_analysis_data.py will convert these to analysis format:"
-    echo "  - Method 1: test_pred.json → kb_test_results.json (ensemble predictions)"
-    echo "  - Method 2: predictions.json → classification_results.json (alias)"
+    echo "  - Method 1: test_pred.json -> kb_test_results.json (ensemble predictions)"
+    echo "  - Method 2: predictions.json -> classification_results.json (alias)"
     echo ""
     echo "Expected runtime: 2-8 hours depending on system"
     echo ""
     exit 1
 fi
 
-echo "✓ All required pipeline data files found"
+echo "[OK] All required pipeline data files found"
 echo ""
 
 # Check if virtual environment is activated
 if [ -z "$VIRTUAL_ENV" ]; then
-    echo "⚠️  WARNING: Virtual environment not activated"
-    echo "   Attempting to activate: source venv/bin/activate"
-    if [ -f "venv/bin/activate" ]; then
-        source venv/bin/activate
-        echo "✓ Virtual environment activated"
+    echo "WARNING: Virtual environment not activated"
+    echo "   Attempting to activate: source .venv/bin/activate"
+    if [ -f ".venv/bin/activate" ]; then
+        source .venv/bin/activate
+        echo "[OK] Virtual environment activated"
     else
-        echo "❌ ERROR: Virtual environment not found at venv/"
-        echo "   Please create: python3 -m venv venv && source venv/bin/activate"
+        echo "ERROR: Virtual environment not found at .venv/"
+        echo "   Please create: python3 -m venv .venv && source .venv/bin/activate"
         exit 1
     fi
 fi
@@ -167,13 +167,13 @@ echo ""
 python3 scripts/statistical_analysis/prepare_analysis_data.py --models-dir data/models
 
 if [ $? -ne 0 ]; then
-    echo "❌ ERROR: Data preparation failed"
+    echo "ERROR: Data preparation failed"
     echo "   Make sure the pipeline has completed and generated model predictions"
     exit 1
 fi
 
 echo ""
-echo "✓ Data preparation complete"
+echo "[OK] Data preparation complete"
 echo ""
 
 echo "================================================================================"
@@ -188,12 +188,12 @@ python3 scripts/analyze_methods_explainability.py \
     --output-json analysis_report.json
 
 if [ ! -f "analysis_report.txt" ]; then
-    echo "❌ ERROR: Methods analysis failed - analysis_report.txt not created"
+    echo "ERROR: Methods analysis failed - analysis_report.txt not created"
     exit 1
 fi
 
 echo ""
-echo "✓ Methods explainability analysis complete"
+echo "[OK] Methods explainability analysis complete"
 echo ""
 
 echo "================================================================================"
@@ -211,14 +211,14 @@ python3 scripts/statistical_analysis/validate_train_test_split.py \
 # Check if validation passed
 if grep -q '"status": "FAILED"' data/statistical_analysis/split_validation.json 2>/dev/null; then
     echo ""
-    echo "❌ ERROR: Data validation FAILED"
+    echo "ERROR: Data validation FAILED"
     echo "   Review data/statistical_analysis/split_validation.json for details"
     echo "   Cannot proceed with statistical analysis"
     exit 1
 fi
 
 echo ""
-echo "✓ Data validation passed"
+echo "[OK] Data validation passed"
 echo ""
 
 echo "================================================================================"
@@ -248,16 +248,16 @@ python3 scripts/statistical_analysis/compute_confidence_intervals.py \
     --output data/statistical_analysis/confidence_intervals_optimized.json
 
 if [ ! -f "data/statistical_analysis/confidence_intervals.json" ]; then
-    echo "❌ ERROR: Bootstrap CI computation failed (baseline)"
+    echo "ERROR: Bootstrap CI computation failed (baseline)"
     exit 1
 fi
 if [ ! -f "data/statistical_analysis/confidence_intervals_optimized.json" ]; then
-    echo "❌ ERROR: Bootstrap CI computation failed (optimized)"
+    echo "ERROR: Bootstrap CI computation failed (optimized)"
     exit 1
 fi
 
 echo ""
-echo "✓ Bootstrap confidence intervals complete"
+echo "[OK] Bootstrap confidence intervals complete"
 echo ""
 
 echo "================================================================================"
@@ -271,12 +271,12 @@ python3 scripts/statistical_analysis/mcnemar_tests.py \
     --output data/statistical_analysis/mcnemar_tests.json
 
 if [ ! -f "data/statistical_analysis/mcnemar_tests.json" ]; then
-    echo "❌ ERROR: McNemar tests failed"
+    echo "ERROR: McNemar tests failed"
     exit 1
 fi
 
 echo ""
-echo "✓ McNemar tests complete"
+echo "[OK] McNemar tests complete"
 echo ""
 
 echo "================================================================================"
@@ -290,12 +290,12 @@ python3 scripts/statistical_analysis/effect_size_calculations.py \
     --output data/statistical_analysis/effect_sizes.json
 
 if [ ! -f "data/statistical_analysis/effect_sizes.json" ]; then
-    echo "❌ ERROR: Effect size calculation failed"
+    echo "ERROR: Effect size calculation failed"
     exit 1
 fi
 
 echo ""
-echo "✓ Effect size calculations complete"
+echo "[OK] Effect size calculations complete"
 echo ""
 
 echo "================================================================================"
@@ -309,14 +309,14 @@ python3 scripts/statistical_analysis/correlation_significance.py \
     --output data/statistical_analysis/correlation_tests.json
 
 if [ ! -f "data/statistical_analysis/correlation_tests.json" ]; then
-    echo "⚠️  WARNING: Correlation tests failed (may be expected if data format differs)"
+    echo "WARNING: Correlation tests failed (may be expected if data format differs)"
     echo "   Continuing with remaining analysis..."
     # Create empty file to avoid downstream errors
     echo '{}' > data/statistical_analysis/correlation_tests.json
 fi
 
 echo ""
-echo "✓ Correlation tests complete"
+echo "[OK] Correlation tests complete"
 echo ""
 
 echo "================================================================================"
@@ -335,12 +335,12 @@ python3 scripts/generate_validation_report.py \
     --confidence $CONFIDENCE
 
 if [ ! -f "$REPORT_FILE" ]; then
-    echo "❌ ERROR: Report generation failed"
+    echo "ERROR: Report generation failed"
     exit 1
 fi
 
 echo ""
-echo "✓ Validation report generated: $REPORT_FILE"
+echo "[OK] Validation report generated: $REPORT_FILE"
 echo ""
 
 echo "================================================================================"
@@ -358,6 +358,6 @@ echo "  - Correlation Tests:    data/statistical_analysis/correlation_tests.json
 echo "  - Validation Report:    $REPORT_FILE"
 echo ""
 echo "================================================================================"
-echo "✅ All statistical validation complete!"
+echo "[OK] All statistical validation complete!"
 echo "   Review $REPORT_FILE for complete results"
 echo "================================================================================"

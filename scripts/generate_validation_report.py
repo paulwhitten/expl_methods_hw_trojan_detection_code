@@ -23,7 +23,7 @@ def load_json_safe(filepath):
         with open(filepath) as f:
             return json.load(f)
     except (FileNotFoundError, json.JSONDecodeError) as e:
-        print(f"⚠️  WARNING: Could not load {filepath}: {e}")
+        print(f"WARNING: Could not load {filepath}: {e}")
         return {}
 
 
@@ -119,20 +119,20 @@ def parse_analysis_report_txt(filepath='analysis_report.txt'):
                 elif in_optimized:
                     if 'Accuracy:' in line and '%' in line:
                         data['method2']['accuracy'] = line.split(':')[1].strip()
-                    elif 'Precision:' in line and '%' in line and '→' not in line:
+                    elif 'Precision:' in line and '%' in line and '->' not in line:
                         data['method2']['precision'] = line.split(':')[1].strip()
-                    elif 'Recall:' in line and '%' in line and '→' not in line:
+                    elif 'Recall:' in line and '%' in line and '->' not in line:
                         data['method2']['recall'] = line.split(':')[1].strip()
-                    elif 'F1 Score:' in line and '→' not in line:
+                    elif 'F1 Score:' in line and '->' not in line:
                         data['method2']['f1'] = line.split(':')[1].strip()
                 
                 # Parse baseline improvement section
                 elif in_baseline:
-                    if 'Precision:' in line and '→' in line:
-                        parts = line.split(':')[1].strip().split('→')
+                    if 'Precision:' in line and '->' in line:
+                        parts = line.split(':')[1].strip().split('->')
                         data['method2']['baseline']['precision'] = parts[0].strip()
-                    elif 'Recall:' in line and '→' in line:
-                        parts = line.split(':')[1].strip().split('→')
+                    elif 'Recall:' in line and '->' in line:
+                        parts = line.split(':')[1].strip().split('->')
                         data['method2']['baseline']['recall'] = parts[0].strip()
                     elif 'False Positives Reduced:' in line:
                         data['method2']['fp_reduced'] = line.split(':')[1].strip()
@@ -195,7 +195,7 @@ def parse_analysis_report_txt(filepath='analysis_report.txt'):
         
         return data
     except Exception as e:
-        print(f"⚠️  WARNING: Could not parse analysis_report.txt: {e}")
+        print(f"WARNING: Could not parse analysis_report.txt: {e}")
         return {}
 
 
@@ -315,7 +315,7 @@ def generate_report(output_file, seed=None, iterations=None, confidence=None):
     # Data validation results
     if split_validation:
         status = split_validation.get('overall_status', split_validation.get('status', 'UNKNOWN'))
-        status_icon = "✅" if status == "PASSED" else "⚠️" if status == "WARNING" else "❌"
+        status_icon = "[OK]" if status == "PASSED" else "[WARNING]" if status == "WARNING" else "[ERROR]"
         report_lines.append(f"**Status:** {status_icon} {status}")
         report_lines.append("")
         report_lines.append("| Check | Status | Details |")
@@ -330,7 +330,7 @@ def generate_report(output_file, seed=None, iterations=None, confidence=None):
                 if check_name in skip_keys or not isinstance(check_data, dict):
                     continue
                 check_status = check_data.get('validation_status', check_data.get('status', 'UNKNOWN'))
-                check_icon = "✅" if check_status == "PASSED" else "⚠️" if check_status in ("WARNING", "UNKNOWN") else "❌"
+                check_icon = "[OK]" if check_status == "PASSED" else "[WARNING]" if check_status in ("WARNING", "UNKNOWN") else "[ERROR]"
                 # Build details from available fields
                 details_parts = []
                 if 'total_count' in check_data:
@@ -346,14 +346,14 @@ def generate_report(output_file, seed=None, iterations=None, confidence=None):
         else:
             for check_name, check_data in checks.items():
                 check_status = check_data.get('status', 'UNKNOWN')
-                check_icon = "✅" if check_status == "PASSED" else "❌"
+                check_icon = "[OK]" if check_status == "PASSED" else "[ERROR]"
                 details = check_data.get('message', '')
                 report_lines.append(f"| {check_name} | {check_icon} {check_status} | {details} |")
         
         report_lines.append("")
         report_lines.append(f"**File:** `data/statistical_analysis/split_validation.json`")
     else:
-        report_lines.append("**Status:** ⚠️  Data validation file not found")
+        report_lines.append("**Status:** [WARNING] Data validation file not found")
     
     report_lines.extend([
         "",
@@ -550,7 +550,7 @@ def generate_report(output_file, seed=None, iterations=None, confidence=None):
         report_lines.append(f"**Iterations:** {iterations if iterations else 'N/A'}")
         report_lines.append("**File:** `data/statistical_analysis/confidence_intervals.json`")
     else:
-        report_lines.append("⚠️  Confidence intervals not computed")
+        report_lines.append("[WARNING] Confidence intervals not computed")
     
     report_lines.extend([
         "",
@@ -586,12 +586,12 @@ def generate_report(output_file, seed=None, iterations=None, confidence=None):
             "- `***` p < 0.001 (highly significant)",
             "- `**` p < 0.01 (very significant)",
             "- `*` p < 0.05 (significant)",
-            "- `ns` p ≥ 0.05 (not significant)",
+            "- `ns` p >= 0.05 (not significant)",
             "",
             "**File:** `data/statistical_analysis/mcnemar_tests.json`"
         ])
     else:
-        report_lines.append("⚠️  McNemar tests not computed")
+        report_lines.append("[WARNING] McNemar tests not computed")
     
     report_lines.extend([
         "",
@@ -630,14 +630,14 @@ def generate_report(output_file, seed=None, iterations=None, confidence=None):
             "",
             "**Effect size interpretation:**",
             "- |d| < 0.2: negligible",
-            "- 0.2 ≤ |d| < 0.5: small",
-            "- 0.5 ≤ |d| < 0.8: medium",
-            "- |d| ≥ 0.8: large",
+            "- 0.2 <= |d| < 0.5: small",
+            "- 0.5 <= |d| < 0.8: medium",
+            "- |d| >= 0.8: large",
             "",
             "**File:** `data/statistical_analysis/effect_sizes.json`"
         ])
     else:
-        report_lines.append("⚠️  Effect sizes not computed")
+        report_lines.append("[WARNING] Effect sizes not computed")
     
     report_lines.extend([
         "",
@@ -653,7 +653,7 @@ def generate_report(output_file, seed=None, iterations=None, confidence=None):
         corr_data = corr_data['correlations']
     
     if corr_data and len(corr_data) > 0:
-        report_lines.append("| Method Pair | Spearman ρ | P-Value | Significance |")
+        report_lines.append("| Method Pair | Spearman rho | P-Value | Significance |")
         report_lines.append("|-------------|------------|---------|--------------|")
         
         for pair, result in corr_data.items():
@@ -710,19 +710,19 @@ def generate_report(output_file, seed=None, iterations=None, confidence=None):
             
             report_lines.extend([
                 "**LIME vs SHAP Correlation:**",
-                f"- Paper claims: ρ=0.94, p<0.001",
-                f"- Actual result: ρ={actual_rho:.3f}, p={actual_p:.4f}",
-                f"- **Verification Status:** {'✅ VERIFIED' if rho_verified and p_verified else '❌ DISCREPANCY'}",
+                f"- Paper claims: rho=0.94, p<0.001",
+                f"- Actual result: rho={actual_rho:.3f}, p={actual_p:.4f}",
+                f"- **Verification Status:** {'[OK] VERIFIED' if rho_verified and p_verified else '[ERROR] DISCREPANCY'}",
                 ""
             ])
             
             if not rho_verified:
-                report_lines.append(f"⚠️  **WARNING:** Correlation differs from paper claim by {rho_diff:.3f}")
+                report_lines.append(f"[WARNING] **WARNING:** Correlation differs from paper claim by {rho_diff:.3f}")
                 report_lines.append("")
         
         report_lines.append("**File:** `data/statistical_analysis/correlation_tests.json`")
     else:
-        report_lines.append("⚠️  Correlation tests not computed or no results")
+        report_lines.append("[WARNING] Correlation tests not computed or no results")
     
     report_lines.extend([
         "",
@@ -787,10 +787,10 @@ def generate_report(output_file, seed=None, iterations=None, confidence=None):
         f"- Total samples: {split_validation.get('sample_counts', {}).get('total_count', split_validation.get('total_samples', 'N/A'))}",
         "",
         "### Statistical Validation",
-        f"- Bootstrap CIs computed: {'✅ Yes' if confidence_intervals else '❌ No'}",
-        f"- McNemar tests completed: {'✅ Yes' if mcnemar_tests else '❌ No'}",
-        f"- Effect sizes calculated: {'✅ Yes' if effect_sizes else '❌ No'}",
-        f"- Correlation tests completed: {'✅ Yes' if correlation_tests else '❌ No'}",
+        f"- Bootstrap CIs computed: {'[OK] Yes' if confidence_intervals else '[ERROR] No'}",
+        f"- McNemar tests completed: {'[OK] Yes' if mcnemar_tests else '[ERROR] No'}",
+        f"- Effect sizes calculated: {'[OK] Yes' if effect_sizes else '[ERROR] No'}",
+        f"- Correlation tests completed: {'[OK] Yes' if correlation_tests else '[ERROR] No'}",
         "",
         "### Files Generated",
         "- `analysis_report.txt` - Human-readable methods analysis",
@@ -813,7 +813,7 @@ def generate_report(output_file, seed=None, iterations=None, confidence=None):
     with open(output_file, 'w') as f:
         f.write(report_content)
     
-    print(f"✅ Validation report generated: {output_file}")
+    print(f"[OK] Validation report generated: {output_file}")
     print(f"   Lines: {len(report_lines)}")
     print(f"   Size: {len(report_content)} bytes")
     

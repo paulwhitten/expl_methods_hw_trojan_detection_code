@@ -150,16 +150,16 @@ Examples:
                                            min(n_tn_sample, len(tn_indices)), 
                                            replace=False)
                 selected_indices = np.concatenate([critical_indices, tn_sample])
-                print(f"\n✓ Explaining ALL critical samples + {len(tn_sample)} TNs")
+                print(f"\n[OK] Explaining ALL critical samples + {len(tn_sample)} TNs")
             else:
                 selected_indices = critical_indices
-                print(f"\n✓ Explaining ALL {len(critical_indices)} critical samples")
+                print(f"\n[OK] Explaining ALL {len(critical_indices)} critical samples")
         else:
             # Too many critical samples, prioritize within critical
-            print(f"\n⚠ More critical samples ({len(critical_indices)}) than max_samples ({args.max_samples})")
+            print(f"\n[WARNING] More critical samples ({len(critical_indices)}) than max_samples ({args.max_samples})")
             print(f"  Priority order: Trojans > FPs > FNs")
             selected_indices = critical_indices[:args.max_samples]
-            print(f"✓ Explaining top {args.max_samples} critical samples")
+            print(f"[OK] Explaining top {args.max_samples} critical samples")
         
         # Apply selection
         X_test = X_test[selected_indices]
@@ -348,12 +348,12 @@ Examples:
         f.write("\nAverage Absolute LIME Weights:\n")
         for feature in sorted(avg_weights_summary.keys(), key=lambda x: avg_weights_summary[x]['mean'], reverse=True):
             stats = avg_weights_summary[feature]
-            f.write(f"  {feature}: {stats['mean']:.4f} ± {stats['std']:.4f} (range: {stats['min']:.4f}-{stats['max']:.4f})\n")
+            f.write(f"  {feature}: {stats['mean']:.4f} +/- {stats['std']:.4f} (range: {stats['min']:.4f}-{stats['max']:.4f})\n")
     
     # Print summary
     print()
     print("=" * 70)
-    print("✅ LIME Explanation Generation Complete!")
+    print("[OK] LIME Explanation Generation Complete!")
     print("=" * 70)
     print(f"Samples processed: {len(results)}")
     print(f"Output files:")

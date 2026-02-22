@@ -52,7 +52,7 @@ for dir in "${DIRS_TO_CLEAN[@]}"; do
 done
 
 if [ ${#FOUND[@]} -eq 0 ]; then
-    echo "Nothing to clean — pipeline data directories are already empty."
+    echo "Nothing to clean -- pipeline data directories are already empty."
     exit 0
 fi
 

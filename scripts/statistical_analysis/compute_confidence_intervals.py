@@ -165,7 +165,7 @@ def compute_all_confidence_intervals(results_dir, output_file, n_iterations=1000
             'recall': bootstrap_ci(pred_label_pairs, recall_metric, n_iterations, confidence, seed),
             'f1': bootstrap_ci(pred_label_pairs, f1_metric, n_iterations, confidence, seed)
         }
-        print(f"  ✓ Computed CIs for accuracy, precision, recall, F1")
+        print(f"  [OK] Computed CIs for accuracy, precision, recall, F1")
     
     print("")
     
@@ -186,7 +186,7 @@ def compute_all_confidence_intervals(results_dir, output_file, n_iterations=1000
             'recall': bootstrap_ci(pred_label_pairs, recall_metric, n_iterations, confidence, seed),
             'f1': bootstrap_ci(pred_label_pairs, f1_metric, n_iterations, confidence, seed)
         }
-        print(f"  ✓ Computed CIs for accuracy, precision, recall, F1")
+        print(f"  [OK] Computed CIs for accuracy, precision, recall, F1")
     
     print("")
     
@@ -203,7 +203,7 @@ def compute_all_confidence_intervals(results_dir, output_file, n_iterations=1000
         json.dump(output_data, f, indent=2)
     
     print("="*60)
-    print(f"✓ Results saved to: {output_file}")
+    print(f"[OK] Results saved to: {output_file}")
     print("="*60)
     print("")
     
@@ -225,7 +225,7 @@ def _load_method1_baseline(results_dir):
     """Load Method 1 predictions at default threshold (majority vote on 0.5 thresholds)."""
     path = results_dir / "method1" / "kb_test_results.json"
     if not path.exists():
-        print(f"  ⚠ Results file not found: {path}")
+        print(f"  [WARNING] Results file not found: {path}")
         return None
     with open(path) as f:
         data = json.load(f)
@@ -247,7 +247,7 @@ def _load_method1_optimized(results_dir):
     
     for p in [proba_path, labels_path, thresh_path]:
         if not p.exists():
-            print(f"  ⚠ Missing: {p}")
+            print(f"  [WARNING] Missing: {p}")
             return None
     
     with open(proba_path) as f:
@@ -295,7 +295,7 @@ def _load_method2_baseline(results_dir):
     """Load Method 2 predictions at default threshold=0.5."""
     path = results_dir / "method2" / "classification_results.json"
     if not path.exists():
-        print(f"  ⚠ Results file not found: {path}")
+        print(f"  [WARNING] Results file not found: {path}")
         return None
     with open(path) as f:
         data = json.load(f)
@@ -313,7 +313,7 @@ def _load_method2_optimized(results_dir):
     """
     thresh_path = results_dir / "method2" / "optimal_threshold.json"
     if not thresh_path.exists():
-        print(f"  ⚠ Missing: {thresh_path}")
+        print(f"  [WARNING] Missing: {thresh_path}")
         return None
     
     with open(thresh_path) as f:
@@ -336,7 +336,7 @@ def _load_method2_optimized(results_dir):
                 print(f"  Re-thresholded from {fname}: {predictions.sum()} trojan predictions / {len(labels)} samples")
                 return list(zip(predictions, labels))
     
-    print(f"  ⚠ No probability data found in method2/")
+    print(f"  [WARNING] No probability data found in method2/")
     return None
 
 

@@ -146,7 +146,7 @@ def verify_educational(key: str, entry: dict, base_dir: str, verbose: bool) -> d
 
 
 def verify_rs232(key: str, entry: dict, base_dir: str, verbose: bool) -> dict:
-    """Verify RS232 circuit — check configured trojan instances exist in Verilog."""
+    """Verify RS232 circuit -- check configured trojan instances exist in Verilog."""
     config_nodes = set(entry['nodes'])
     verilog_path = os.path.join(base_dir, entry['verilog_path'])
 

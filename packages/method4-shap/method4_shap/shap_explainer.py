@@ -87,9 +87,9 @@ def create_shap_explainer(model, model_type, training_data, background_size=100)
         try:
             explainer = shap.TreeExplainer(model)
             explainer_type = 'TreeExplainer'
-            print(f"  ✓ TreeExplainer created successfully")
+            print(f"  [OK] TreeExplainer created successfully")
         except Exception as e:
-            print(f"  ✗ TreeExplainer failed: {e}")
+            print(f"  [FAIL] TreeExplainer failed: {e}")
             print(f"  Falling back to KernelExplainer (slower)...")
             background = shap.sample(training_data, min(background_size, len(training_data)))
             explainer = shap.KernelExplainer(model.predict_proba, background)
@@ -209,7 +209,7 @@ def generate_explanations(model, model_type, explainer, explainer_type, test_dat
             elapsed = time.time() - start_time
             avg_time = elapsed / (i + 1)
             remaining = avg_time * (len(test_data) - i - 1)
-            print(f"  ✓ Sample {i+1}/{len(test_data)} ({sample_time:.3f}s) - "
+            print(f"  [OK] Sample {i+1}/{len(test_data)} ({sample_time:.3f}s) - "
                   f"Avg: {avg_time:.3f}s/sample - "
                   f"ETA: {remaining:.1f}s")
         
@@ -321,16 +321,16 @@ def run_shap_explanations(model_path, training_data_path, test_data_path,
                                            min(n_tn_sample, len(tn_indices)), 
                                            replace=False)
                 selected_indices = np.concatenate([critical_indices, tn_sample])
-                print(f"\n✓ Explaining ALL critical samples + {len(tn_sample)} TNs")
+                print(f"\n[OK] Explaining ALL critical samples + {len(tn_sample)} TNs")
             else:
                 selected_indices = critical_indices
-                print(f"\n✓ Explaining ALL {len(critical_indices)} critical samples")
+                print(f"\n[OK] Explaining ALL {len(critical_indices)} critical samples")
         else:
             # Too many critical samples, prioritize within critical
-            print(f"\n⚠ More critical samples ({len(critical_indices)}) than max_test_samples ({max_test_samples})")
+            print(f"\n[WARNING] More critical samples ({len(critical_indices)}) than max_test_samples ({max_test_samples})")
             print(f"  Priority order: Trojans > FPs > FNs")
             selected_indices = critical_indices[:max_test_samples]
-            print(f"✓ Explaining top {max_test_samples} critical samples")
+            print(f"[OK] Explaining top {max_test_samples} critical samples")
         
         # Apply selection
         X_test = X_test[selected_indices]

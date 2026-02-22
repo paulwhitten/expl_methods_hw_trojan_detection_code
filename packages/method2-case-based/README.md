@@ -11,7 +11,7 @@ Case-based trojan detection using k-Nearest Neighbors (KNN) with weighted explan
 ## Features
 
 - **KNN Classification:** Scikit-learn KNeighborsClassifier
-- **Weighted Correspondence:** weight = 1 / (distance + 1)³
+- **Weighted Correspondence:** weight = 1 / (distance + 1)^3
 - **Case-Based Explanations:** Shows k-nearest training samples
 - **Fast Inference:** ~50-500ms per sample
 
@@ -99,7 +99,7 @@ Each explanation includes:
 - **k-Nearest Neighbors:** List of similar training samples with:
   - Distance to test sample
   - Label (trojan/clean)
-  - Weight contribution: `1 / (distance + 1)³`
+  - Weight contribution: `1 / (distance + 1)^3`
 - **Correspondence Score:** Agreement between prediction and weighted neighbors
 
 Example:
@@ -138,7 +138,7 @@ Example:
 2. **Classification:**
    - Scale test features
    - Find k-nearest neighbors
-   - Compute weighted vote: `weight = 1 / (distance + 1)³`
+   - Compute weighted vote: `weight = 1 / (distance + 1)^3`
    - Apply trojan multiplier if specified
    - Generate explanation with neighbor details
 

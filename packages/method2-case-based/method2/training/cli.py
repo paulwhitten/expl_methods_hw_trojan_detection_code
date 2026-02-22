@@ -47,7 +47,7 @@ def main():
         weights=args.weights
     )
     
-    print("\n✓ KNN training complete!")
+    print("\n[OK] KNN training complete!")
 
 
 if __name__ == '__main__':

@@ -183,7 +183,7 @@ Examples:
     optimizer.print_summary(report)
     
     print("=" * 70)
-    print(f"✅ Results saved to {output_path}")
+    print(f"[OK] Results saved to {output_path}")
     print("=" * 70)
     print()
     

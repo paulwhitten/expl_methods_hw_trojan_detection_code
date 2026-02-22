@@ -276,7 +276,7 @@ class ThresholdOptimizer:
         
         print("Performance Comparison:")
         print(f"  Metric      Baseline    Optimal     Change")
-        print(f"  ────────────────────────────────────────────")
+        print(f"  --------------------------------------------")
         print(f"  Precision   {base['precision']:6.2%}     {opt['precision']:6.2%}     {imp['precision_gain_percent']:+6.1f}%")
         print(f"  Recall      {base['recall']:6.2%}     {opt['recall']:6.2%}     {imp['recall_change_percent']:+6.1f}%")
         print(f"  F1 Score    {base['f1_score']:6.2%}     {opt['f1_score']:6.2%}     {imp['f1_gain_percent']:+6.1f}%")
@@ -293,7 +293,7 @@ class ThresholdOptimizer:
         print()
         
         constraints = report['constraints']
-        status = "✅ MET" if constraints['constraints_met'] else "❌ NOT MET"
+        status = "[OK] MET" if constraints['constraints_met'] else "[ERROR] NOT MET"
         print(f"Constraints: {status}")
         print(f"  Min Precision: {constraints['min_precision']:.1%} (achieved: {opt['precision']:.1%})")
         print(f"  Min Recall:    {constraints['min_recall']:.1%} (achieved: {opt['recall']:.1%})")

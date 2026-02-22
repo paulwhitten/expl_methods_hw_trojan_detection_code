@@ -11,11 +11,11 @@ setup(
     name="xai-data-acquisition",
     version="1.0.0",
     author="Paul Whitten, Francis Wolff, Chris Papachristou",
-    author_email="",
+    author_email="pcw@case.edu",
     description="Trust-Hub circuit downloader for hardware trojan benchmarks",
     long_description=long_description,
     long_description_content_type="text/markdown",
-    url="",
+    url="https://github.com/paulwhitten/expl_methods_hw_trojan_detection_code",
     packages=find_packages(),
     classifiers=[
         "Development Status :: 4 - Beta",

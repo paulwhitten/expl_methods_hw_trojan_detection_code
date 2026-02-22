@@ -11,7 +11,7 @@ echo ""
 # Activate venv if not already activated
 if [ -z "$VIRTUAL_ENV" ]; then
     echo "Activating virtual environment..."
-    source venv/bin/activate
+    source .venv/bin/activate
 fi
 
 echo "Installing shared utilities package..."
@@ -27,7 +27,7 @@ pip install -e packages/method2-case-based/
 
 echo ""
 echo "========================================"
-echo "✅ Installation Complete"
+echo "[OK] Installation Complete"
 echo "========================================"
 echo ""
 echo "Available commands:"

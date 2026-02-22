@@ -127,7 +127,7 @@ Method 5 runs after Method 2 (Case-Based Classification) as Phase 10:
 Phase 1-7: Training and prediction
 Phase 8: Method 3 LIME explanations
 Phase 9: Method 4 SHAP explanations
-Phase 10: Method 5 Gradient Attribution ← NEW!
+Phase 10: Method 5 Gradient Attribution <- NEW!
 ```
 
 ## See Also

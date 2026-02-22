@@ -123,11 +123,11 @@ Top Feature Frequency (times each feature ranked #1):
   PI: 7 (1.4%)
 
 Average Absolute LIME Weights:
-  PO: 0.0332 ± 0.0121
-  ffo: 0.0320 ± 0.0117
-  LGFi: 0.0228 ± 0.0128
-  PI: 0.0221 ± 0.0144
-  ffi: 0.0143 ± 0.0095
+  PO: 0.0332 +/- 0.0121
+  ffo: 0.0320 +/- 0.0117
+  LGFi: 0.0228 +/- 0.0128
+  PI: 0.0221 +/- 0.0144
+  ffi: 0.0143 +/- 0.0095
 ```
 
 ## Performance
@@ -146,8 +146,8 @@ LIME weights show feature influence on predictions:
 
 Example:
 ```
-ffo > 1.00: +0.0449  → High flip-flop outputs strongly suggest trojan
-PI <= 0.00: -0.0183  → Lack of primary inputs suggests clean
+ffo > 1.00: +0.0449  -> High flip-flop outputs strongly suggest trojan
+PI <= 0.00: -0.0183  -> Lack of primary inputs suggests clean
 ```
 
 ## Configuration Options

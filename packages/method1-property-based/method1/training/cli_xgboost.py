@@ -79,7 +79,7 @@ Note: XGBoost trains 350x faster than SVM (60 seconds vs 5.7 hours)
     
     print()
     print("="*80)
-    print("✓ Training Complete!")
+    print("[OK] Training Complete!")
     print("="*80)
     print(f"Models saved to: {args.output}/models/")
     print(f"Predictions saved to: {args.output}/")

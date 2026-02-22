@@ -187,7 +187,7 @@ def main():
         n_estimators=args.n_estimators
     )
     
-    print("\n✓ XGBoost training complete!")
+    print("\n[OK] XGBoost training complete!")
 
 
 if __name__ == '__main__':

@@ -10,7 +10,7 @@ def main():
     """Main entry point for method1-train command"""
     parser = argparse.ArgumentParser(
         prog='method1-train',
-        description='Train 31 property-based SVM models with tuned hyperparameters and class weighting',
+        description='Train 31 property-based models with tuned hyperparameters and class weighting',
         epilog='Uses tuning results and applies balanced class weights for trojan detection'
     )
     parser.add_argument('-i', '--input', required=True, 

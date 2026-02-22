@@ -115,9 +115,9 @@ Shapley values represent the average marginal contribution of each feature acros
 
 Example:
 ```
-ffo: +0.15  → Strong evidence for trojan
-LGFi: +0.12 → Moderate evidence for trojan
-PI: -0.03   → Weak evidence for clean
+ffo: +0.15  -> Strong evidence for trojan
+LGFi: +0.12 -> Moderate evidence for trojan
+PI: -0.03   -> Weak evidence for clean
 ```
 
 ## Integration with Pipeline

@@ -151,13 +151,13 @@ def load_csv_file(filepath, logger):
                 row_count += 1
         
         if skipped_count > 0:
-            logger.warning(f"  ⚠ Skipped {skipped_count} malformed rows")
+            logger.warning(f"  [WARNING] Skipped {skipped_count} malformed rows")
         
-        logger.info(f"  ✓ Loaded {filepath}: {len(rows)} data rows, {len(header)} features")
+        logger.info(f"  [OK] Loaded {filepath}: {len(rows)} data rows, {len(header)} features")
         return header, rows
     
     except Exception as e:
-        logger.error(f"  ✗ Failed to load {filepath}: {e}")
+        logger.error(f"  [FAIL] Failed to load {filepath}: {e}")
         raise
 
 def validate_headers(headers, logger):
@@ -176,7 +176,7 @@ def validate_headers(headers, logger):
             logger.error(f"  Got: {header}")
             return False
     
-    logger.info(f"✓ All {len(headers)} files have matching headers")
+    logger.info(f"[OK] All {len(headers)} files have matching headers")
     return True
 
 # ============================================================================
@@ -210,7 +210,7 @@ def aggregate_csv_files(input_dir, logger):
     if not validate_headers(all_headers, logger):
         raise ValueError("CSV files have inconsistent headers")
     
-    logger.info(f"\n✓ Total aggregated rows: {len(all_rows)}")
+    logger.info(f"\n[OK] Total aggregated rows: {len(all_rows)}")
     return all_headers[0], all_rows
 
 # ============================================================================
@@ -260,9 +260,9 @@ def fix_max_values(rows, header, logger):
     # Transpose back to row format
     if fixed_count > 0:
         rows = [list(row) for row in zip(*columns)]
-        logger.info(f"  ✓ Fixed {fixed_count} total sentinel values")
+        logger.info(f"  [OK] Fixed {fixed_count} total sentinel values")
     else:
-        logger.info(f"  ✓ No sentinel values (99999) found")
+        logger.info(f"  [OK] No sentinel values (99999) found")
     
     return rows
 
@@ -284,19 +284,19 @@ def check_data_quality(rows, header, logger, deduplicate=False):
         else:
             logger.info(f"  Found {duplicates} duplicate rows (keeping all - deduplication disabled by default)")
     else:
-        logger.info(f"  ✓ No duplicates")
+        logger.info(f"  [OK] No duplicates")
     
     # Class distribution
     trojan_count = sum(1 for row in rows if row[TROJAN_LABEL_COLUMN] == 1)
     clean_count = len(rows) - trojan_count
     trojan_pct = 100.0 * trojan_count / len(rows) if rows else 0
     
-    logger.info(f"  ✓ Class distribution: {clean_count} clean, {trojan_count} trojans ({trojan_pct:.4f}%)")
+    logger.info(f"  [OK] Class distribution: {clean_count} clean, {trojan_count} trojans ({trojan_pct:.4f}%)")
     
     # Feature statistics
     if rows:
         num_features = len(rows[0])
-        logger.info(f"  ✓ Features: {num_features}")
+        logger.info(f"  [OK] Features: {num_features}")
         
         # Sample some feature ranges
         all_values = list(zip(*rows))
@@ -330,7 +330,7 @@ def compute_min_max(rows, header, logger):
             if val > maximum[i]:
                 maximum[i] = val
     
-    logger.info(f"  ✓ Computed for {num_features} features")
+    logger.info(f"  [OK] Computed for {num_features} features")
     logger.debug(f"  Sample: Feature[0] min={minimum[0]}, max={maximum[0]}")
     logger.debug(f"  Sample: Feature[-1] min={minimum[-1]}, max={maximum[-1]}")
     
@@ -365,17 +365,17 @@ def stratified_train_test_split(rows, logger):
     train_trojan_pct = 100.0 * train_trojans / len(train_rows) if train_rows else 0
     test_trojan_pct = 100.0 * test_trojans / len(test_rows) if test_rows else 0
     
-    logger.info(f"  ✓ Train set: {len(train_rows)} samples, {train_trojans} trojans ({train_trojan_pct:.4f}%)")
-    logger.info(f"  ✓ Test set: {len(test_rows)} samples, {test_trojans} trojans ({test_trojan_pct:.4f}%)")
+    logger.info(f"  [OK] Train set: {len(train_rows)} samples, {train_trojans} trojans ({train_trojan_pct:.4f}%)")
+    logger.info(f"  [OK] Test set: {len(test_rows)} samples, {test_trojans} trojans ({test_trojan_pct:.4f}%)")
     
     # Check stratification quality
     diff = abs(train_trojan_pct - test_trojan_pct)
     if diff < 0.01:
-        logger.info(f"  ✓ Excellent stratification (difference: {diff:.6f}%)")
+        logger.info(f"  [OK] Excellent stratification (difference: {diff:.6f}%)")
     elif diff < 0.1:
-        logger.info(f"  ✓ Good stratification (difference: {diff:.4f}%)")
+        logger.info(f"  [OK] Good stratification (difference: {diff:.4f}%)")
     else:
-        logger.warning(f"  ⚠ Stratification could be better (difference: {diff:.4f}%)")
+        logger.warning(f"  [WARNING] Stratification could be better (difference: {diff:.4f}%)")
     
     return train_rows, test_rows
 
@@ -389,10 +389,10 @@ def write_csv_file(filepath, header, rows, logger):
             csv_writer = csv.writer(csvfile)
             csv_writer.writerow(header)
             csv_writer.writerows(rows)
-        logger.info(f"  ✓ Written to {filepath} ({len(rows)} rows)")
+        logger.info(f"  [OK] Written to {filepath} ({len(rows)} rows)")
         return True
     except Exception as e:
-        logger.error(f"  ✗ Failed to write {filepath}: {e}")
+        logger.error(f"  [FAIL] Failed to write {filepath}: {e}")
         return False
 
 def write_min_max_csv(filepath, min_vals, max_vals, header, is_min, logger):
@@ -405,10 +405,10 @@ def write_min_max_csv(filepath, min_vals, max_vals, header, is_min, logger):
             csv_writer.writerow(values)
         
         label = "min" if is_min else "max"
-        logger.info(f"  ✓ Written {label} values to {filepath}")
+        logger.info(f"  [OK] Written {label} values to {filepath}")
         return True
     except Exception as e:
-        logger.error(f"  ✗ Failed to write {filepath}: {e}")
+        logger.error(f"  [FAIL] Failed to write {filepath}: {e}")
         return False
 
 # ============================================================================
@@ -442,9 +442,9 @@ def write_summary(output_dir, header, all_rows, train_rows, test_rows, min_vals,
     try:
         with open(summary_file, 'w') as f:
             json.dump(summary, f, indent=2)
-        logger.info(f"  ✓ Summary statistics written to {summary_file}")
+        logger.info(f"  [OK] Summary statistics written to {summary_file}")
     except Exception as e:
-        logger.error(f"  ✗ Failed to write summary: {e}")
+        logger.error(f"  [FAIL] Failed to write summary: {e}")
 
 # ============================================================================
 # Main Pipeline
@@ -548,7 +548,7 @@ def main():
         # ====================================================================
         if success:
             logger.info("\n" + "="*80)
-            logger.info("✓ AGGREGATION COMPLETE - All files written successfully")
+            logger.info("[OK] AGGREGATION COMPLETE - All files written successfully")
             logger.info(f"  Output directory: {args.output}")
             logger.info(f"  Total samples: {len(all_rows)}")
             logger.info(f"  Train samples: {len(train_rows)} (80%)")
@@ -561,13 +561,13 @@ def main():
             logger.info("     python train_property_based_model.py --folder . --tuning-results tuning_results.json --output training_results")
             logger.info("="*80)
         else:
-            logger.error("\n✗ AGGREGATION FAILED - Check log for details")
+            logger.error("\n[FAIL] AGGREGATION FAILED - Check log for details")
             return 1
         
         return 0
     
     except Exception as e:
-        logger.error(f"\n✗ FATAL ERROR: {e}", exc_info=True)
+        logger.error(f"\n[FAIL] FATAL ERROR: {e}", exc_info=True)
         return 1
 
 if __name__ == '__main__':

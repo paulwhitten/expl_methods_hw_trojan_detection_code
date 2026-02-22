@@ -67,10 +67,10 @@ class TrustHubDownloader:
             try:
                 with open(self.html_file, 'r', encoding='utf-8') as f:
                     html = f.read()
-                print(f"✓ Loaded HTML file ({len(html)} bytes)")
+                print(f"[OK] Loaded HTML file ({len(html)} bytes)")
                 return html
             except FileNotFoundError:
-                print(f"✗ HTML file not found: {self.html_file}")
+                print(f"[FAIL] HTML file not found: {self.html_file}")
                 raise
         else:
             print(f"Fetching benchmark index from {self.BENCHMARKS_URL}...")
@@ -80,10 +80,10 @@ class TrustHubDownloader:
             try:
                 response = self.session.get(self.BENCHMARKS_URL, timeout=30)
                 response.raise_for_status()
-                print(f"✓ Successfully fetched page ({len(response.text)} bytes)")
+                print(f"[OK] Successfully fetched page ({len(response.text)} bytes)")
                 return response.text
             except requests.RequestException as e:
-                print(f"✗ Error fetching benchmark page: {e}")
+                print(f"[FAIL] Error fetching benchmark page: {e}")
                 raise
     
     def extract_download_links(self, html: str) -> List[str]:
@@ -125,11 +125,11 @@ class TrustHubDownloader:
                 if any(circuit_name.startswith(f) for f in self.circuit_filter):
                     filtered.append(link)
             
-            print(f"✓ Found {len(unique_matches)} unique download links")
-            print(f"✓ Filtered to {len(filtered)} links matching {len(self.circuit_filter)} circuits")
+            print(f"[OK] Found {len(unique_matches)} unique download links")
+            print(f"[OK] Filtered to {len(filtered)} links matching {len(self.circuit_filter)} circuits")
             return filtered
         
-        print(f"✓ Found {len(unique_matches)} unique download links")
+        print(f"[OK] Found {len(unique_matches)} unique download links")
         return unique_matches
     
     def download_file(self, path: str, max_retries: int = 3) -> bool:
@@ -149,14 +149,14 @@ class TrustHubDownloader:
         
         # Skip if already exists
         if filepath.exists():
-            print(f"  ⊘ Skipping {filename} (already exists)")
+            print(f"  -- Skipping {filename} (already exists)")
             self.skipped += 1
             return True
         
         # Download with retries
         for attempt in range(max_retries):
             try:
-                print(f"  ↓ Downloading {filename}...", end=" ", flush=True)
+                print(f"  v Downloading {filename}...", end=" ", flush=True)
                 
                 response = self.session.get(
                     url,
@@ -171,18 +171,18 @@ class TrustHubDownloader:
                         f.write(chunk)
                 
                 file_size = filepath.stat().st_size
-                print(f"✓ ({file_size:,} bytes)")
+                print(f"[OK] ({file_size:,} bytes)")
                 self.downloaded += 1
                 return True
                 
             except requests.RequestException as e:
-                print(f"✗ Error: {e}")
+                print(f"[FAIL] Error: {e}")
                 
                 if attempt < max_retries - 1:
-                    print(f"  ⟳ Retrying {filename} (attempt {attempt + 2}/{max_retries})...")
+                    print(f"  ~ Retrying {filename} (attempt {attempt + 2}/{max_retries})...")
                     time.sleep(2 ** attempt)  # Exponential backoff
                 else:
-                    print(f"  ✗ Failed {filename} after {max_retries} attempts")
+                    print(f"  [FAIL] Failed {filename} after {max_retries} attempts")
                     self.failed += 1
                     return False
         
@@ -254,10 +254,10 @@ class TrustHubDownloader:
                 print(f"  Extracting {zip_path.name}...", end=" ")
                 with zipfile.ZipFile(zip_path, 'r') as zip_ref:
                     zip_ref.extractall(self.output_dir)
-                print("✓")
+                print("[OK]")
                 extracted_zip += 1
             except Exception as e:
-                print(f"✗ Error: {e}")
+                print(f"[FAIL] Error: {e}")
                 failed += 1
         
         # Extract RAR files (requires unrar command)
@@ -283,13 +283,13 @@ class TrustHubDownloader:
                             check=False
                         )
                         if result.returncode == 0:
-                            print("✓")
+                            print("[OK]")
                             extracted_rar += 1
                         else:
-                            print(f"✗ Error: {result.stderr}")
+                            print(f"[FAIL] Error: {result.stderr}")
                             failed += 1
                     except Exception as e:
-                        print(f"✗ Error: {e}")
+                        print(f"[FAIL] Error: {e}")
                         failed += 1
         
         print(f"\n{'='*70}")

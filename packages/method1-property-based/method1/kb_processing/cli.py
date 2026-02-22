@@ -9,7 +9,7 @@ def main():
     """Main entry point for method1-kb command"""
     parser = argparse.ArgumentParser(
         prog='method1-kb',
-        description='Process knowledge base from trained SVM predictions',
+        description='Process knowledge base from trained model predictions',
         epilog='Computes voting ensemble and effectiveness metrics'
     )
     parser.add_argument('-i', '--input', required=True, 

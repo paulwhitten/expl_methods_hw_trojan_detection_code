@@ -398,8 +398,6 @@ class _VerilogCircuitGraphTransformer(Transformer):
                     self.text,
                 ) from e
             for name, connections in module_instances:  # Token('IDENTIFIER', 'U227'), { dictionary }
-                print(f"DEBUG: Processing instance {name_of_module} {name}")
-                print(f"DEBUG: Connections type: {type(connections)}, value: {connections}")
                 if not isinstance(connections, dict):   # if connections is not a dictionary {...}
                     # NEW: Handle positional port connections for blackboxes
                     # Convert positional list to named dict using blackbox port order
@@ -409,8 +407,6 @@ class _VerilogCircuitGraphTransformer(Transformer):
                     try:
                         # Get all ports in order: inputs then outputs (preserves module definition order)
                         port_list_ordered = bb.inputs_ordered() + bb.outputs_ordered()
-                        print(f"DEBUG: Blackbox {name_of_module} ports: inputs={bb.inputs_ordered()}, outputs={bb.outputs_ordered()}")
-                        print(f"DEBUG: Port list ordered: {port_list_ordered}")
                         if len(connections) == len(port_list_ordered):
                             # Map positional args to named ports in definition order
                             # Use plain string keys (not Lark Token) to avoid later token/key mismatches
@@ -419,8 +415,6 @@ class _VerilogCircuitGraphTransformer(Transformer):
                                 port_name = port_list_ordered[i]
                                 named_connections[port_name] = port_signal
                             connections = named_connections
-                            print(f"[Positional Port Mapping] {name_of_module} {name}: converted {len(connections)} positional ports to named")
-                            print(f"DEBUG: New connections: {connections}")
                         else:
                             raise VerilogParsingError(
                                 f"Blackbox {name_of_module} instantiation has {len(connections)} ports but expected {len(port_list_ordered)}",
@@ -486,7 +480,6 @@ class _VerilogCircuitGraphTransformer(Transformer):
                             for i, p in enumerate(port_list_ordered):
                                 new_conn[p] = vals[i]
                             connections = new_conn
-                            print(f"[Positional Fallback] {name_of_module} {name}: mapped unnamed keys to {len(connections)} ports")
                 except Exception:
                     # On any failure here, keep the normalized connections and
                     # let subsequent checks raise informative errors.

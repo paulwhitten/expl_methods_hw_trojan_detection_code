@@ -439,7 +439,7 @@ def merge_cells(c, Include_Cells):                 # merge_blackboxes([]), assum
 #
 # shortest_simple_paths(G, source, target, weight=None)
 # This procedure is based on algorithm by Jin Y. Yen [1]. Finding the first K paths requires O(K*N^3) operations.
-# [1] Jin Y. Yen, “Finding the K Shortest Loopless Paths in a Network”, Management Science, Vol. 17, No. 11, Theory Series (Jul., 1971), pp. 712-716.
+# [1] Jin Y. Yen, "Finding the K Shortest Loopless Paths in a Network", Management Science, Vol. 17, No. 11, Theory Series (Jul., 1971), pp. 712-716.
 # https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.simple_paths.shortest_simple_paths.html
 # Dijkstra's algorithm:  O(E + VlogV)
 #
@@ -629,11 +629,11 @@ def write_metrics(c, trojans, filename):
     print(f"\nPhase Breakdown:")
     print(f"  1. Initialization:        {timing_breakdown['1_initialization']:8.3f}s")
     print(f"  2. Graph reverse:         {timing_breakdown['2_graph_reverse']:8.3f}s")
-    print(f"  3. Pre-compute paths:     {timing_breakdown['3_precompute_paths']:8.3f}s  ← NEW: O(V² log V)")
+    print(f"  3. Pre-compute paths:     {timing_breakdown['3_precompute_paths']:8.3f}s  <- NEW: O(V^2 log V)")
     print(f"  4. File setup:            {timing_breakdown['4_file_setup']:8.3f}s")
     print(f"  5. Main loop (total):     {timing_breakdown['5_loop_total']:8.3f}s")
     print(f"     a. Fanin/metrics:      {timing_breakdown['5a_fanin_metrics']:8.3f}s ({100*timing_breakdown['5a_fanin_metrics']/timing_breakdown['5_loop_total']:.1f}%)")
-    print(f"     b. Path lookups:       {timing_breakdown['5b_path_lookups']:8.3f}s ({100*timing_breakdown['5b_path_lookups']/timing_breakdown['5_loop_total']:.1f}%)  ← OPTIMIZED: O(1)")
+    print(f"     b. Path lookups:       {timing_breakdown['5b_path_lookups']:8.3f}s ({100*timing_breakdown['5b_path_lookups']/timing_breakdown['5_loop_total']:.1f}%)  <- OPTIMIZED: O(1)")
     print(f"     c. File writes:        {timing_breakdown['5c_file_writes']:8.3f}s ({100*timing_breakdown['5c_file_writes']/timing_breakdown['5_loop_total']:.1f}%)")
     print(f"\nTotal time:                 {total_time:8.3f}s")
     print(f"Time per node:              {1000*total_time/len(c.graph.nodes):8.3f}ms")

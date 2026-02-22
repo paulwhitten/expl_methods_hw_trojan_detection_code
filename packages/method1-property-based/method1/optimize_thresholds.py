@@ -235,7 +235,7 @@ Examples:
         })
         
         # Print brief status
-        status = "✅" if report['constraints']['constraints_met'] else "⚠️"
+        status = "[OK]" if report['constraints']['constraints_met'] else "[WARNING]"
         print(f"    {status} Threshold: {optimal_threshold:.3f}, "
               f"Precision: {optimal_metrics.precision:.1%}, "
               f"Recall: {optimal_metrics.recall:.1%}, "
@@ -299,13 +299,13 @@ Examples:
     print("Top 5 Properties by F1 Score:")
     top_props = sorted(summary_stats['properties'], key=lambda x: x['f1_score'], reverse=True)[:5]
     for i, prop in enumerate(top_props, 1):
-        status = "✅" if prop['constraints_met'] else "⚠️"
+        status = "[OK]" if prop['constraints_met'] else "[WARNING]"
         print(f"  {i}. {status} {prop['name']:30s} F1: {prop['f1_score']:.3f}, "
               f"P: {prop['precision']:.1%}, R: {prop['recall']:.1%}")
     
     print()
     print("=" * 70)
-    print(f"✅ Results saved to {output_path}")
+    print(f"[OK] Results saved to {output_path}")
     print("=" * 70)
     print()
     

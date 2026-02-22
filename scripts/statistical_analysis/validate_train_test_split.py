@@ -37,13 +37,13 @@ def load_dataset(data_dir):
     
     for path in train_paths:
         if path.exists():
-            print(f"✓ Found train data: {path}")
+            print(f"[OK] Found train data: {path}")
             train_data = pd.read_csv(path)
             break
     
     for path in test_paths:
         if path.exists():
-            print(f"✓ Found test data: {path}")
+            print(f"[OK] Found test data: {path}")
             test_data = pd.read_csv(path)
             break
     
@@ -88,14 +88,14 @@ def validate_no_deduplication(train_data, test_data):
         print(f"  Overlap: {len(overlap)}")
         
         if len(overlap) > 0:
-            print(f"  ⚠ WARNING: {len(overlap)} samples appear in both train and test!")
+            print(f"  WARNING: {len(overlap)} samples appear in both train and test!")
             print(f"    First few: {list(overlap)[:5]}")
             results['validation_status'] = 'FAILED'
         else:
-            print(f"  ✓ PASS: No overlap between train and test")
+            print(f"  [OK] PASS: No overlap between train and test")
             results['validation_status'] = 'PASSED'
     else:
-        print("  ℹ No identifier column found")
+        print("  [INFO] No identifier column found")
         print("  Cannot check for exact duplicates without IDs")
         results['has_id_column'] = False
         results['validation_status'] = 'UNKNOWN'
@@ -137,11 +137,11 @@ def validate_sample_counts(train_data, test_data, expected_total=55000):
     
     if results['within_tolerance']:
         deviation = (total_count - expected_total) / expected_total * 100
-        print(f"  ✓ PASS: Total within {tolerance*100}% of expected ({deviation:+.1f}%)")
+        print(f"  [OK] PASS: Total within {tolerance*100}% of expected ({deviation:+.1f}%)")
         results['validation_status'] = 'PASSED'
     else:
         deviation = (total_count - expected_total) / expected_total * 100
-        print(f"  ⚠ WARNING: Total deviates {deviation:+.1f}% from expected")
+        print(f"  WARNING: Total deviates {deviation:+.1f}% from expected")
         results['validation_status'] = 'WARNING'
     
     return results
@@ -166,7 +166,7 @@ def validate_class_balance(train_data, test_data):
             break
     
     if not label_col:
-        print("  ⚠ No label column found!")
+        print("  [WARNING] No label column found!")
         return {'validation_status': 'UNKNOWN'}
     
     print(f"Using label column: {label_col}")
@@ -210,10 +210,10 @@ def validate_class_balance(train_data, test_data):
     }
     
     if ratio_diff < 0.05:
-        print(f"\n  ✓ PASS: Train/test ratios similar (Δ = {ratio_diff*100:.2f}%)")
+        print(f"\n  [OK] PASS: Train/test ratios similar (delta = {ratio_diff*100:.2f}%)")
         results['validation_status'] = 'PASSED'
     else:
-        print(f"\n  ⚠ WARNING: Train/test ratios differ by {ratio_diff*100:.2f}%")
+        print(f"\n  WARNING: Train/test ratios differ by {ratio_diff*100:.2f}%")
         results['validation_status'] = 'WARNING'
     
     return results
@@ -245,13 +245,13 @@ def validate_feature_integrity(train_data, test_data):
     }
     
     if results['columns_match']:
-        print(f"  ✓ PASS: All columns present in both splits")
+        print(f"  [OK] PASS: All columns present in both splits")
         results['validation_status'] = 'PASSED'
     else:
         if missing_in_test:
-            print(f"  ⚠ Missing in test: {missing_in_test}")
+            print(f"  [WARNING] Missing in test: {missing_in_test}")
         if missing_in_train:
-            print(f"  ⚠ Missing in train: {missing_in_train}")
+            print(f"  [WARNING] Missing in train: {missing_in_train}")
         results['validation_status'] = 'FAILED'
         results['missing_in_test'] = list(missing_in_test)
         results['missing_in_train'] = list(missing_in_train)
@@ -314,7 +314,7 @@ def generate_validation_report(train_data, test_data, output_file):
         status = result.get('validation_status', 'UNKNOWN')
         print(f"    {check_name:25s}: {status}")
     
-    print(f"\n✓ Report saved to: {output_file}")
+    print(f"\n[OK] Report saved to: {output_file}")
     print("="*60)
     
     return validation_results
@@ -336,7 +336,7 @@ def main():
     train_data, test_data = load_dataset(args.data_dir)
     
     if train_data is None or test_data is None:
-        print("\n⚠ Could not find train or test data!")
+        print("\n[WARNING] Could not find train or test data!")
         print("This script will be ready to run once pipeline completes.")
         print("\nExpected paths:")
         print("  - data/train_data.csv")

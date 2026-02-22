@@ -74,9 +74,9 @@ def load_feature_rankings(results_dir, explanations_dir=None):
     Load feature importance rankings from explainability methods.
     
     Extracts global feature importance from:
-    - Method 3 (LIME): lime_explanations.json → summary.avg_feature_weights → mean
-    - Method 4 (SHAP): shap_explanations.json → global_feature_importance
-    - Method 5 (Gradient): gradient_attributions.json → global_feature_importance
+    - Method 3 (LIME): lime_explanations.json -> summary.avg_feature_weights -> mean
+    - Method 4 (SHAP): shap_explanations.json -> global_feature_importance
+    - Method 5 (Gradient): gradient_attributions.json -> global_feature_importance
     
     Returns dict with rankings for each method.
     """
@@ -104,7 +104,7 @@ def load_feature_rankings(results_dir, explanations_dir=None):
             if len(lime_importance) == len(feature_order):
                 importance_values['LIME'] = lime_importance
                 rankings['LIME'] = importance_to_ranking(lime_importance, feature_order)
-                print(f"  ✓ LIME importance: {lime_importance}")
+                print(f"  [OK] LIME importance: {lime_importance}")
     
     # Method 4: SHAP - global feature importance values
     shap_path = results_dir / "method4" / "shap_explanations.json"
@@ -118,7 +118,7 @@ def load_feature_rankings(results_dir, explanations_dir=None):
             if len(shap_importance) == len(feature_order):
                 importance_values['SHAP'] = shap_importance
                 rankings['SHAP'] = importance_to_ranking(shap_importance, feature_order)
-                print(f"  ✓ SHAP importance: {shap_importance}")
+                print(f"  [OK] SHAP importance: {shap_importance}")
     
     # Method 5: Gradient attribution - global feature importance
     grad_path = explanations_dir / "method5" / "gradient_attributions.json"
@@ -132,7 +132,7 @@ def load_feature_rankings(results_dir, explanations_dir=None):
             if len(grad_importance) == len(feature_order):
                 importance_values['Gradient'] = grad_importance
                 rankings['Gradient'] = importance_to_ranking(grad_importance, feature_order)
-                print(f"  ✓ Gradient importance: {grad_importance}")
+                print(f"  [OK] Gradient importance: {grad_importance}")
     
     return rankings, importance_values, feature_order
 
@@ -160,7 +160,7 @@ def compute_all_correlations(results_dir, output_file, explanations_dir=None):
     rankings, importance_values, feature_order = load_feature_rankings(results_dir, explanations_dir)
     
     if not rankings:
-        print("⚠ No feature ranking data found!")
+        print("[WARNING] No feature ranking data found!")
         print("Checked paths:")
         print(f"  - {results_dir / 'method3' / 'lime_explanations.json'}")
         print(f"  - {results_dir / 'method4' / 'shap_explanations.json'}")
@@ -168,7 +168,7 @@ def compute_all_correlations(results_dir, output_file, explanations_dir=None):
         print(f"  - {expl_dir / 'method5' / 'gradient_attributions.json'}")
         return None
     
-    print(f"\n✓ Loaded rankings from {len(rankings)} methods")
+    print(f"\n[OK] Loaded rankings from {len(rankings)} methods")
     for method, ranks in rankings.items():
         print(f"  - {method}: {len(ranks)} features, ranking = {ranks.tolist()}")
     
@@ -213,7 +213,7 @@ def compute_all_correlations(results_dir, output_file, explanations_dir=None):
                 min_len = min(len(ranks1), len(ranks2))
                 ranks1 = ranks1[:min_len]
                 ranks2 = ranks2[:min_len]
-                print(f"  ⚠ Truncated to {min_len} features for {method1} vs {method2}")
+                print(f"  [WARNING] Truncated to {min_len} features for {method1} vs {method2}")
             
             result = test_correlation_significance(
                 ranks1, ranks2,
@@ -225,7 +225,7 @@ def compute_all_correlations(results_dir, output_file, explanations_dir=None):
             correlations[key] = result
             
             print(f"  {method1:12s} vs {method2:12s}: "
-                  f"ρ = {result['rho']:6.3f}, p = {result['p_value']:.4f} {result['significance']}")
+                  f"rho = {result['rho']:6.3f}, p = {result['p_value']:.4f} {result['significance']}")
     
     print("")
     
@@ -242,7 +242,7 @@ def compute_all_correlations(results_dir, output_file, explanations_dir=None):
         json.dump(output_data, f, indent=2)
     
     print("="*60)
-    print(f"✓ Results saved to: {output_file}")
+    print(f"[OK] Results saved to: {output_file}")
     print("="*60)
     print("")
     
@@ -256,10 +256,10 @@ def compute_all_correlations(results_dir, output_file, explanations_dir=None):
     print("  ns  p >= 0.05 (not significant)")
     print("")
     print("Correlation strength:")
-    print("  |ρ| > 0.7: Strong")
-    print("  |ρ| > 0.5: Moderate")
-    print("  |ρ| > 0.3: Weak")
-    print("  |ρ| < 0.3: Very weak")
+    print("  |rho| > 0.7: Strong")
+    print("  |rho| > 0.5: Moderate")
+    print("  |rho| > 0.3: Weak")
+    print("  |rho| < 0.3: Very weak")
     
     return correlations
 

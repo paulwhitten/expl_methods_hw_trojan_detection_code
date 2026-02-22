@@ -576,7 +576,7 @@ def main():
         k=args.k
     )
     
-    print("\n✓ Classification and explanation generation complete!")
+    print("\n[OK] Classification and explanation generation complete!")
 
 
 if __name__ == '__main__':
