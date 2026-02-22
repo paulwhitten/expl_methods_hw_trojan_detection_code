@@ -31,6 +31,9 @@ setup(
     python_requires=">=3.8",
     install_requires=[
         # circuitgraph is vendored (modified) in xai_shared/circuitgraph/
+        # Its transitive deps (lark, networkx) must be listed here explicitly:
+        "lark>=1.1.0",
+        "networkx>=3.0",
         "numpy>=1.24.0",
         "pandas>=2.0.0",
         "scikit-learn>=1.3.0",
